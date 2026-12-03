@@ -166,8 +166,12 @@ public final class ClusterGameScenario {
             t.assertTrue(StationSessions.used(level,grid.network(level,main))==0,"Reservation leaked after exit");
             t.assertTrue(submittingRun.connected(p),"A queued job lost its workstation when inference ended");
             var dataModule = main.dataModule();
-            if (dataModule != null) level.removeBlock(dataModule.getBlockPos(), false);
+            t.assertTrue(dataModule != null,"Workstation is missing its data module");
+            var dataPos = dataModule.getBlockPos();
+            var dataState = dataModule.getBlockState();
+            level.removeBlock(dataPos, false);
             t.assertTrue(!submittingRun.connected(p),"A queued job accepted a disconnected data module");
+            level.setBlockAndUpdate(dataPos, dataState);
             config.tier=1;
             deny(()->StationSessions.panel(p,a,"view",new JsonObject()));
             config.tier=2;
