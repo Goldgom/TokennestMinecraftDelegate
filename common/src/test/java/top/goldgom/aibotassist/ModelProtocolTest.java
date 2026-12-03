@@ -17,7 +17,7 @@ class ModelProtocolTest {
             [{"type":"function","function":{"name":"capture_view","description":"See game","parameters":{"type":"object","properties":{}}}}]
             """).getAsJsonArray();
         var body=ModelProtocol.body("responses","chosen",messages,tools);
-        assertEquals("/responses",ModelProtocol.path("responses"));assertFalse(body.get("store").getAsBoolean());assertFalse(body.has("messages"));assertEquals(12000,body.get("max_output_tokens").getAsInt());
+        assertEquals("/responses",ModelProtocol.path("responses"));assertFalse(body.get("store").getAsBoolean());assertFalse(body.has("messages"));assertEquals(65536,body.get("max_output_tokens").getAsInt());assertFalse(body.get("parallel_tool_calls").getAsBoolean());
         var input=body.getAsJsonArray("input");assertEquals(4,input.size());assertEquals("call-1",input.get(1).getAsJsonObject().get("call_id").getAsString());
         assertEquals("function_call_output",input.get(2).getAsJsonObject().get("type").getAsString());assertEquals("camera metadata",input.get(2).getAsJsonObject().get("output").getAsString());
         var image=input.get(3).getAsJsonObject().getAsJsonArray("content").get(1).getAsJsonObject();assertEquals("input_image",image.get("type").getAsString());assertEquals("data:image/png;base64,AAAA",image.get("image_url").getAsString());

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "aibotassist:server_casing"
+    },
+    {
+      "item": "aibotassist:micro_robot"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+  ],
+  "result": {
+    "id": "aibotassist:execution_unit",
+    "count": 1
+  }
+}

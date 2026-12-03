@@ -1,0 +1,36 @@
+{
+  "category": "aibotassist:mod_intro",
+  "x": 0,
+  "y": 0,
+  "icon": "aibotassist:guide_book",
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_intro.welcome.name",
+  "description": "book.aibotassist.handbook.mod_intro.welcome.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "condition": {
+        "type": "aibotassist:starter_choice_pending"
+      },
+      "title": "book.aibotassist.handbook.mod_intro.welcome.starter.title",
+      "text": "book.aibotassist.handbook.mod_intro.welcome.starter.text"
+    },
+    {
+      "type": "modonomicon:image",
+      "border": true,
+      "images": [
+        "aibotassist:textures/gui/handbook/welcome_hero.png"
+      ],
+      "title": "book.aibotassist.handbook.mod_intro.welcome.p0.title",
+      "text": "book.aibotassist.handbook.mod_intro.welcome.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_intro.welcome.p1.title",
+      "text": "book.aibotassist.handbook.mod_intro.welcome.p1.text"
+    }
+  ]
+}

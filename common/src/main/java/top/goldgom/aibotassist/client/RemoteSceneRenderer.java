@@ -59,6 +59,9 @@ public final class RemoteSceneRenderer {
             for(int y=0;y<world.side;y++)for(int z=0;z<world.side;z++)for(int x=0;x<world.side;x++){
                 BlockPos pos=new BlockPos(world.minX+x,world.minY+y,world.minZ+z);var state=world.getBlockState(pos);if(state.isAir())continue;
                 try{
+                    if(state.hasProperty(top.goldgom.aibotassist.StationBlocks.FORMED) && state.getValue(top.goldgom.aibotassist.StationBlocks.FORMED)) {
+                        state = state.setValue(top.goldgom.aibotassist.StationBlocks.FORMED, false);
+                    }
                     if(state.getRenderShape()==RenderShape.MODEL){
                         PoseStack pose=cameraPose(camera);pose.translate(pos.getX()-eyeX,pos.getY()-eyeY,pos.getZ()-eyeZ);
                         mc.getBlockRenderer().renderBatched(state,pos,world,pose,buffers.getBuffer(ItemBlockRenderTypes.getChunkRenderType(state)),true,random);modeled++;

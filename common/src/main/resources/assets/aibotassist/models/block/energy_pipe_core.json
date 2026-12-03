@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "aibotassist:block/energy_pipe", "core": "aibotassist:block/energy_pipe"},
+  "elements": [{"from": [4,4,4], "to": [12,12,12], "faces": {
+    "north": {"texture": "#core"}, "south": {"texture": "#core"}, "east": {"texture": "#core"},
+    "west": {"texture": "#core"}, "up": {"texture": "#core"}, "down": {"texture": "#core"}
+  }}]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "book.aibotassist.handbook.guide_mode3_chips.name",
+  "description": "book.aibotassist.handbook.guide_mode3_chips.desc",
+  "icon": "aibotassist:orchestration_chip",
+  "sort_number": 5,
+  "display_mode": "node",
+  "background": "aibotassist:textures/gui/handbook/bg_neural.png",
+  "entry_textures": "modonomicon:textures/gui/entry_textures.png",
+  "condition": {
+    "type": "aibotassist:game_mode",
+    "tiers": [
+      3
+    ],
+    "tooltip": "book.aibotassist.handbook.cond.mode3"
+  }
+}

@@ -10,4 +10,6 @@
 
 `capture_view` 是客户端视野工具，返回内存中的 JPEG 图片；Pi 保留 image 内容块并适配为模型请求的 user/image_url，而不是把 Base64 塞进工具文本。读取视野无需服务器模组，修改世界仍需服务器裁决。详细规格及模型要求见 TOOLS.md。
 
-`pi-0.85.1-bridge-6` 支持30个服务器工具和5个客户端工具，新增假人控制及服务器协助的远程区域图像。会话由 Java 客户端按存档及实际玩家 UUID 加密保存，Pi 每轮读取恢复的近期聊天背景，不自动继续旧工具操作。
+`pi-0.85.1-bridge-8` 支持并行规划子代理。主代理可查询合格子模型，也可读取本人的任务索引及归档。会话由 Java 客户端按存档及实际玩家 UUID 加密保存，Pi 每轮读取恢复的近期聊天背景，不自动继续旧工具操作。
+
+同一独立程序带 `--aibot-zen-proxy` 启动时不再运行 Agent，而是作为本机 OpenCode Zen 传输代理监听 `AIBOT_ZEN_PROXY_PORT`（监听 127.0.0.1），把 HTTP 请求原样转发到 `AIBOT_ZEN_UPSTREAM`。免费 Zen 只接受 Bun 运行时的 TLS 指纹，Java 端无法复现，因此 OpenCode 免费模型经此代理请求。

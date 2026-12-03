@@ -82,7 +82,8 @@ public final class ProcessingService {
                 if(t.leased() && !t.status.equals("unknown"))finish(t,p,"cancelled");
             }
             return describe(t);
-        } catch(IllegalArgumentException e) { return error(e.getMessage()); }
+        } catch(ExecutorStock.InTransit waiting) { return waiting.response(); }
+        catch(IllegalArgumentException e) { return error(e.getMessage()); }
         catch(Exception e) {
             org.slf4j.LoggerFactory.getLogger("aibotassist").error("Processing request failed",e);
             for(Task t:TASKS.values())if(t.owner.equals(p.getUUID()) && t.leased())return describe(t);
@@ -139,24 +140,34 @@ public final class ProcessingService {
             inputs.add(input); inputs.add(new ItemStack(fuel,fuels));inputs.add(ItemStack.EMPTY);
         }
         // Validate ALL consumables before creating/crafting any equipment.
-        verifyStock(p,inputs,slots,brewing);
         BlockPos pos=findDevice(p,block);
         if(pos==null)pos=prepareDevice(p,block,inputs,slots,brewing);
         require(access(p,pos),"设备访问权限被拒绝；未投入加工物料");
         require(p.serverLevel().getBlockState(pos).is(block) && p.serverLevel().getBlockEntity(pos) instanceof BaseContainerBlockEntity,"设备已被改变");
         var be=(BaseContainerBlockEntity)p.serverLevel().getBlockEntity(pos);
         require(be!=null && idle(p,be),"设备在准备后已不可用；未投入加工物料");
-        verifyStock(p,inputs,slots,brewing);
+        var missing=new LinkedHashMap<Item,Integer>();
+        for (var need:needs(inputs,brewing).entrySet()) {
+            int have=0;
+            for (int i=0;i<36;i++) {
+                var stack=p.getInventory().getItem(i);
+                if (stack.is(need.getKey()) && stack.getComponentsPatch().isEmpty()) have+=stack.getCount();
+            }
+            if (need.getValue()>have) missing.put(need.getKey(),need.getValue()-have);
+        }
+        if(brewing) for(int i=0;i<slots.size();i++)
+            require(ItemStack.matches(p.getInventory().getItem(slots.get(i)),inputs.get(i)),"药水槽发生变化");
         Task t=new Task(p,pos,be,brewing);t.count=count;t.output=output.copy();
         for(ItemStack s:inputs)t.initial.add(s.copy());
         if(brewing)for(int i=0;i<3;i++) {
             ItemStack s=inputs.get(i);
             t.expected.add(s.isEmpty()?ItemStack.EMPTY:p.serverLevel().potionBrewing().mix(inputs.get(3),s).copy());
         }
-        // Register before first mutation: an unexpected exception must never permit blind retry.
+        // Shipping may defer a request. Only lease the equipment once all physical inputs are available.
+        ExecutorStock.claim(p,missing);
         TASKS.put(t.id,t);
         try {
-            withdraw(p,inputs,slots,brewing);
+            withdraw(p,inputs,slots,brewing,missing);
             for(int i=0;i<inputs.size();i++) {
                 ItemStack s=inputs.get(i).copy();
                 if(!s.isEmpty())mark(s,t.id);
@@ -164,6 +175,7 @@ public final class ProcessingService {
             }
             be.setChanged();
             t.lastInput=brewing?1:count;t.lastFuel=inputs.get(brewing?4:1).getCount();
+            DroneEffects.dispatchSingle(p, pos);
         } catch(Exception e) { unknown(t,"投入阶段异常；已登记，不自动重试或猜测退款");throw e; }
         return describe(t);
     }
@@ -186,20 +198,13 @@ public final class ProcessingService {
         for(int i=brewing?3:0;i<inputs.size();i++) {ItemStack s=inputs.get(i);if(!s.isEmpty())n.merge(s.getItem(),s.getCount(),Integer::sum);}
         return n;
     }
-    private static void verifyStock(ServerPlayer p,List<ItemStack> inputs,List<Integer> slots,boolean brewing) {
-        if(brewing)for(int i=0;i<slots.size();i++)require(ItemStack.matches(p.getInventory().getItem(slots.get(i)),inputs.get(i)),"药水槽发生变化");
-        for(var need:needs(inputs,brewing).entrySet()) {
-            int available=0;for(int i=0;i<36;i++) {var s=p.getInventory().getItem(i);if(s.is(need.getKey()) && s.getComponentsPatch().isEmpty())available+=s.getCount();}
-            require(available>=need.getValue(),"玩家缺少普通物料 "+BuiltInRegistries.ITEM.getKey(need.getKey()));
-        }
-    }
     private static void take(ServerPlayer p,Item item,int n) {
         for(int i=0;i<36 && n>0;i++) {var s=p.getInventory().getItem(i);if(s.is(item)&&s.getComponentsPatch().isEmpty()){int k=Math.min(n,s.getCount());s.shrink(k);n-=k;}}
         require(n==0,"预检后物料变化");p.getInventory().setChanged();
     }
-    private static void withdraw(ServerPlayer p,List<ItemStack> inputs,List<Integer> slots,boolean brewing) {
+    private static void withdraw(ServerPlayer p,List<ItemStack> inputs,List<Integer> slots,boolean brewing,Map<Item,Integer> external) {
         if(brewing)for(int slot:slots)p.getInventory().setItem(slot,ItemStack.EMPTY);
-        needs(inputs,brewing).forEach((item,n)->take(p,item,n));
+        needs(inputs,brewing).forEach((item,n)->take(p,item,n-external.getOrDefault(item,0)));
     }
     private static boolean access(ServerPlayer p,BlockPos pos) {
         var l=p.serverLevel();
@@ -246,25 +251,20 @@ public final class ProcessingService {
         // Event callbacks can themselves change the target. Never overwrite their result.
         return l.getBlockState(pos).isAir() && l.getFluidState(pos).isEmpty() && l.getBlockEntity(pos)==null;
     }
-    private static BlockPos placement(ServerPlayer p,Block block,BlockPos exclude) {
+    private static BlockPos placement(ServerPlayer p,Block block) {
         for(BlockPos c:BlockPos.betweenClosed(p.blockPosition().offset(-4,-2,-4),p.blockPosition().offset(4,2,4))) {
-            BlockPos pos=c.immutable();if(!pos.equals(exclude) && placeable(p,pos,block))return pos;
+            BlockPos pos=c.immutable();if(placeable(p,pos,block))return pos;
         }
         throw new IllegalArgumentException("附近4格没有受权限/区域事件允许的安全设备放置位置");
     }
     private static BlockPos prepareDevice(ServerPlayer p,Block block,List<ItemStack> inputs,List<Integer> slots,boolean brewing) {
-        BlockPos pos=placement(p,block,null),tablePos=null;
+        BlockPos pos=placement(p,block);
         Map<String,Integer> goals=new TreeMap<>();
         needs(inputs,brewing).forEach((i,n)->goals.put(BuiltInRegistries.ITEM.getKey(i).toString(),n));
         goals.merge(BuiltInRegistries.ITEM.getKey(block.asItem()).toString(),1,Integer::sum);
         AutoCrafting.Result result=AutoCrafting.prepare(p,goals);
-        if(result.needsTable() && AutoCrafting.findTable(p)==null) {
-            tablePos=placement(p,Blocks.CRAFTING_TABLE,pos);
-            goals.merge("minecraft:crafting_table",1,Integer::sum);
-            result=AutoCrafting.prepare(p,goals);
-        }
         // AutoCrafting may repack inventory. Record exact potion identities and relocate after commit.
-        require(placeable(p,pos,block) && (tablePos==null || placeable(p,tablePos,Blocks.CRAFTING_TABLE)),"放置区域状态改变");
+        require(placeable(p,pos,block),"放置区域状态改变");
         AutoCrafting.commit(p,result);
         if(brewing) {
             Set<Integer> used=new HashSet<>();
@@ -273,7 +273,6 @@ public final class ProcessingService {
                 require(found>=0,"合成后药水不在库存中；未投入加工");slots.set(k,found);used.add(found);
             }
         }
-        if(tablePos!=null)place(p,tablePos,Blocks.CRAFTING_TABLE);
         place(p,pos,block);return pos;
     }
     private static void place(ServerPlayer p,BlockPos pos,Block block) {
@@ -351,6 +350,7 @@ public final class ProcessingService {
             give(p,s);
         }
         t.device.setChanged();t.status=status;t.reason=status.equals("completed")?"原版加工完成；产物及未消耗物料已归还":"已取消；仅归还可证明属于任务的现存物料，已燃烧燃料/酿造燃料储量不退款";
+        DroneEffects.dispatchSingle(p, t.pos);
     }
     private static void give(ServerPlayer p,ItemStack s) {if(s.isEmpty())return;if(!p.getInventory().add(s))p.drop(s,false);p.getInventory().setChanged();}
     public static void tick(MinecraftServer server) {

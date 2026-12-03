@@ -1,0 +1,254 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "particle": "aibotassist:block/fluid_pipe_hub",
+    "arm": "aibotassist:block/fluid_pipe_arm",
+    "hub": "aibotassist:block/fluid_pipe_hub",
+    "out": "aibotassist:block/fluid_pipe_out_collar"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        4.5,
+        0
+      ],
+      "to": [
+        11.5,
+        11.5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#arm"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#arm"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#arm",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#arm",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        3.5,
+        0
+      ],
+      "to": [
+        12.5,
+        12.5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#out"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#out"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            3
+          ],
+          "texture": "#out"
+        },
+        "down": {
+          "uv": [
+            2,
+            0,
+            14,
+            3
+          ],
+          "texture": "#out"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            3,
+            14
+          ],
+          "texture": "#out"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            3,
+            14
+          ],
+          "texture": "#out"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        3.5,
+        14
+      ],
+      "to": [
+        12.5,
+        12.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#hub"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#hub"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            3
+          ],
+          "texture": "#hub"
+        },
+        "down": {
+          "uv": [
+            2,
+            0,
+            14,
+            3
+          ],
+          "texture": "#hub"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            3,
+            14
+          ],
+          "texture": "#hub"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            3,
+            14
+          ],
+          "texture": "#hub"
+        }
+      }
+    }
+  ]
+}

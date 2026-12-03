@@ -72,7 +72,7 @@ class TokenNestOAuthTest {
             assertFalse(connection.loginPending());
         } finally { connection.logout(); }
     }
-    @Test void successfulCallbackExchangesPkceAndPersistsOnlyForInitiatingWorld() throws Exception {
+    @Test void successfulCallbackExchangesPkceAndPersistsForPlayerAcrossWorlds() throws Exception {
         var settings=new ClientSettings();var store=new LocalCredentials(dir);
         var authorized=new java.util.concurrent.atomic.AtomicInteger();
         List<String> forms=new CopyOnWriteArrayList<>();
@@ -81,7 +81,7 @@ class TokenNestOAuthTest {
             tokens.addProperty("refresh_token","test-refresh");tokens.addProperty("token_type","Bearer");tokens.addProperty("expires_in",3600);return tokens;
         });
         try {
-            connection.enter("world-a",settings);
+            connection.enterUser("player-a","world-a|player:player-a",settings);
             URI auth=connection.login(settings,message->{},()->{assertTrue(connection.ready());authorized.incrementAndGet();});
             String state=extractState(auth);
             var q=TokenNestOAuth.callbackQuery(auth.getRawQuery()+"&code=test",state);
@@ -95,10 +95,36 @@ class TokenNestOAuthTest {
             assertEquals(q.get("redirect_uri"),form.get("redirect_uri"));
             assertEquals(settings.clientId,form.get("client_id"));assertFalse(form.containsKey("client_secret"));
             assertTrue(connection.ready());
-            var saved=store.load(LocalCredentials.scope("world-a"));assertEquals("test-access",saved.access());assertEquals("test-refresh",saved.refresh());
-            assertNull(store.load(LocalCredentials.scope("world-b")));
-            connection.enter("world-b",settings);assertFalse(connection.ready());
-            connection.enter("world-a",settings);assertTrue(connection.ready());
+            String playerScope=LocalCredentials.scope("user:player-a|endpoint:"+settings.baseUrl+"|client:"+settings.clientId);
+            var saved=store.load(playerScope);assertEquals("test-access",saved.access());assertEquals("test-refresh",saved.refresh());
+            connection.enterUser("player-a","world-b|player:player-a",settings);assertTrue(connection.ready());
+            connection.enterUser("player-b","world-b|player:player-b",settings);assertFalse(connection.ready());
+        } finally { connection.logout(); }
+    }
+    @Test void legacyWorldCredentialMigratesToPlayerScope() throws Exception {
+        var settings=new ClientSettings();var store=new LocalCredentials(dir);
+        String legacyIdentity="world-a|player:player-a";
+        store.save(LocalCredentials.scope(legacyIdentity),new LocalCredentials.Secret("","legacy-access","legacy-refresh",1234,settings.baseUrl,settings.clientId));
+        var connection=new AiConnection(store);
+        try {
+            connection.enterUser("player-a",legacyIdentity,settings);
+            assertTrue(connection.ready());
+            String playerScope=LocalCredentials.scope("user:player-a|endpoint:"+settings.baseUrl+"|client:"+settings.clientId);
+            var migrated=store.load(playerScope);
+            assertNotNull(migrated);assertEquals("legacy-access",migrated.access());assertEquals("legacy-refresh",migrated.refresh());
+            assertNull(store.load(LocalCredentials.scope(legacyIdentity)));
+        } finally { connection.logout(); }
+    }
+    @Test void playerCredentialsAreIsolatedByEndpointAndClientAndForgetDeletesCurrentRecord() throws Exception {
+        var settings=new ClientSettings();var store=new LocalCredentials(dir);var connection=new AiConnection(store);
+        try {
+            connection.enterUser("player-a","",settings);connection.setKey("player-a-key");
+            connection.enterUser("player-b","",settings);assertFalse(connection.ready());
+            connection.enterUser("player-a","",settings);assertTrue(connection.ready());
+            settings.clientId="another-client";connection.enterUser("player-a","",settings);assertFalse(connection.ready());
+            settings.baseUrl="https://provider.example/v1";connection.enterUser("player-a","",settings);assertFalse(connection.ready());
+            connection.setKey("provider-key");connection.forget();
+            connection.enterUser("player-a","",settings);assertFalse(connection.ready());
         } finally { connection.logout(); }
     }
     private static String extractState(URI uri) {

@@ -1,0 +1,5 @@
+{
+  "size": 1,
+  "validators": ["curios:tag"],
+  "icon": "aibotassist:item/wireless_terminal"
+}

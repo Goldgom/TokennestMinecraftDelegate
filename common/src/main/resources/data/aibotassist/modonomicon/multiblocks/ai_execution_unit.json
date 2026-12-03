@@ -1,0 +1,94 @@
+{
+  "type": "modonomicon:dense",
+  "pattern": [
+    [
+      "_A__",
+      "__B_",
+      "____",
+      "__B_",
+      "_A__"
+    ],
+    [
+      "_B__",
+      "ABB_",
+      "_CD_",
+      "ABB_",
+      "_B__"
+    ],
+    [
+      "_BD_",
+      "EDBB",
+      "DFG_",
+      "EDBB",
+      "_BD_"
+    ],
+    [
+      "EHI_",
+      "BBBJ",
+      "0BBB",
+      "BBBJ",
+      "EKL_"
+    ]
+  ],
+  "mapping": {
+    "0": {
+      "type": "modonomicon:blockstate",
+      "block": "aibotassist:execution_unit[facing=north]"
+    },
+    "A": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:vision_sensor"
+    },
+    "B": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:actuator_casing"
+    },
+    "C": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:drone_controller"
+    },
+    "D": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:actuator_glass"
+    },
+    "E": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:servo_actuator",
+      "display": "aibotassist:servo_actuator[facing=north]"
+    },
+    "F": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:android_bay"
+    },
+    "G": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:micro_robot",
+      "display": "aibotassist:micro_robot[facing=south]"
+    },
+    "H": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:energy_input",
+      "display": "aibotassist:energy_input[facing=west]"
+    },
+    "I": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:drone_bay",
+      "display": "aibotassist:drone_bay[facing=west]"
+    },
+    "J": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:drone_bay",
+      "display": "aibotassist:drone_bay[facing=south]"
+    },
+    "K": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:item_exchange",
+      "display": "aibotassist:item_exchange[facing=east]"
+    },
+    "L": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:drone_bay",
+      "display": "aibotassist:drone_bay[facing=east]"
+    }
+  }
+}

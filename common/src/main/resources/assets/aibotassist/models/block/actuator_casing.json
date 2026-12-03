@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aibotassist:block/actuator_casing_top",
+    "side": "aibotassist:block/actuator_casing_side"
+  }
+}

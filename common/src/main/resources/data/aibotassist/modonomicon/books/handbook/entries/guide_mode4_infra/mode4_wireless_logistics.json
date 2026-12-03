@@ -1,0 +1,40 @@
+{
+  "category": "aibotassist:guide_mode4_infra",
+  "x": 4,
+  "y": -1,
+  "icon": "aibotassist:wireless_terminal",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.name",
+  "description": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.desc",
+  "pages": [
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:wireless_controller",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.p0.text",
+      "recipe_id_2": "aibotassist:wireless_terminal"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:item_pipe",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.p1.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.redstone.title",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.redstone.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.storage.title",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_wireless_logistics.storage.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode4_infra/mode4_power_grid"
+    }
+  ]
+}

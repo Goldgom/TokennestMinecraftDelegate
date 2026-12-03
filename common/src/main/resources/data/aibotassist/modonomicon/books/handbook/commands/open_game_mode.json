@@ -1,0 +1,13 @@
+{
+  "command": "/aibot ui modes",
+  "permission_level": 0,
+  "max_uses": -1,
+  "suppress_output": true,
+  "success_message": "book.aibotassist.handbook.cmd.open_game_mode.ok",
+  "allowed_entries": [
+    "aibotassist:guide_mode1/mode1_level_up",
+    "aibotassist:guide_mode2/mode2_next_tier",
+    "aibotassist:guide_mode3_chips/mode3_upgrade_tier4",
+    "aibotassist:mod_config/game_modes_overview"
+  ]
+}

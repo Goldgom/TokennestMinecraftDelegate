@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "aibotassist:block/neural_bus"
+    }
+  }
+}

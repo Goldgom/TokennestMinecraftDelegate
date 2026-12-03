@@ -1,0 +1,44 @@
+{
+  "category": "aibotassist:guide_mode4_infra",
+  "x": 2,
+  "y": 1,
+  "icon": "aibotassist:water_extractor",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.name",
+  "description": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.desc",
+  "pages": [
+    {
+      "type": "modonomicon:image",
+      "border": true,
+      "images": [
+        "aibotassist:textures/gui/handbook/cooling_loop.png"
+      ],
+      "title": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.p0.text"
+    },
+    {
+      "type": "modonomicon:multiblock",
+      "multiblock_id": "aibotassist:cooling_loop_demo",
+      "multiblock_name": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.p1.title",
+      "show_visualize_button": true,
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.p1.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:water_extractor",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.p2.text",
+      "recipe_id_2": "aibotassist:water_pump"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:fluid_pipe",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_water_cooling.p3.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode4_infra/mode4_execution_unit"
+    }
+  ]
+}

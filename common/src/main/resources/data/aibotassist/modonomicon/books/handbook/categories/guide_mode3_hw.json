@@ -1,0 +1,16 @@
+{
+  "name": "book.aibotassist.handbook.guide_mode3_hw.name",
+  "description": "book.aibotassist.handbook.guide_mode3_hw.desc",
+  "icon": "aibotassist:execution_unit",
+  "sort_number": 4,
+  "display_mode": "node",
+  "background": "aibotassist:textures/gui/handbook/bg_blueprint.png",
+  "entry_textures": "modonomicon:textures/gui/entry_textures.png",
+  "condition": {
+    "type": "aibotassist:game_mode",
+    "tiers": [
+      3
+    ],
+    "tooltip": "book.aibotassist.handbook.cond.mode3"
+  }
+}

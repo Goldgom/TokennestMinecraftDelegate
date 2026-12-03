@@ -1,0 +1,55 @@
+{
+  "category": "aibotassist:guide_mode4_infra",
+  "x": 0,
+  "y": 0,
+  "icon": "aibotassist:execution_unit",
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.name",
+  "description": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.desc",
+  "pages": [
+    {
+      "type": "modonomicon:multiblock",
+      "multiblock_id": "aibotassist:ai_execution_unit",
+      "multiblock_name": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p0.title",
+      "show_visualize_button": true,
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p1.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:execution_unit",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p2.text",
+      "recipe_id_2": "aibotassist:android_bay"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:servo_actuator",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p3.text",
+      "recipe_id_2": "aibotassist:micro_robot"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:actuator_casing",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p4.text",
+      "recipe_id_2": "aibotassist:actuator_glass"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:drone_bay",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p5.text",
+      "recipe_id_2": "aibotassist:drone_controller"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:vision_sensor",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_execution_unit.p6.text",
+      "recipe_id_2": "aibotassist:crafting_module"
+    }
+  ]
+}

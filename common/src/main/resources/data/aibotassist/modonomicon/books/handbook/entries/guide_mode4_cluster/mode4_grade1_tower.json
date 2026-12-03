@@ -1,0 +1,71 @@
+{
+  "category": "aibotassist:guide_mode4_cluster",
+  "x": 2,
+  "y": -1,
+  "icon": "aibotassist:operation_terminal",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.name",
+  "description": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.desc",
+  "pages": [
+    {
+      "type": "modonomicon:multiblock",
+      "multiblock_id": "aibotassist:workstation_grade_1",
+      "multiblock_name": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p0.title",
+      "show_visualize_button": true,
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p1.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:operation_terminal",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p2.text",
+      "recipe_id_2": "aibotassist:matrix_core"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:ascend_compute",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p3.text",
+      "recipe_id_2": "aibotassist:memory_vault"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:neural_bus",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p4.text",
+      "recipe_id_2": "aibotassist:power_management"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:energy_input",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p5.text",
+      "recipe_id_2": "aibotassist:cooling_port"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:item_exchange",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p6.text",
+      "recipe_id_2": "aibotassist:data_module"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:server_casing",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p7.text",
+      "recipe_id_2": "aibotassist:cooling_column"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:server_glass",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_grade1_tower.p8.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode4_cluster/mode4_roadmap"
+    }
+  ]
+}

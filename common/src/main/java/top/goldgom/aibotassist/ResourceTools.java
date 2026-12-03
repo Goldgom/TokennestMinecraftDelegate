@@ -37,9 +37,16 @@ public final class ResourceTools {
                 case "find_workstations" -> stations(p, args);
                 default -> error("unknown_tool");
             };
+        } catch (ExecutorStock.InTransit waiting) {
+            return waiting.response();
+        } catch (AutoCrafting.Unavailable failure) {
+            JsonObject result=error(failure.code);
+            result.addProperty("item",failure.item);
+            return result;
+        } catch (NoSuchElementException e) {
+            return error("unknown_item");
         } catch (IllegalArgumentException e) {
-            // Only fixed public validation text; recipe/mod exceptions may contain private data.
-            return error("invalid_arguments_or_unavailable_resources");
+            return error("invalid_arguments");
         } catch (RuntimeException e) {
             return error("operation_failed_reobserve_before_retry");
         }
@@ -68,7 +75,18 @@ public final class ResourceTools {
     }
     static Map<String, Integer> parseGoals(JsonObject args) {
         Map<String, Integer> result = new LinkedHashMap<>();
-        if (args.has("goals")) {
+        if (args.has("items") && args.get("items").isJsonArray()) {
+            if (args.has("goals") || args.has("item") || args.has("count")) throw new IllegalArgumentException();
+            JsonArray arr = args.getAsJsonArray("items");
+            if (arr.isEmpty() || arr.size() > MAX_GOALS) throw new IllegalArgumentException();
+            for (JsonElement el : arr) {
+                if (!el.isJsonObject()) throw new IllegalArgumentException();
+                JsonObject entry = el.getAsJsonObject();
+                String canonical = canonicalId(text(entry, "item"));
+                int cnt = integer(entry, "count", 1, 1, MAX_COUNT);
+                if (result.putIfAbsent(canonical, cnt) != null) throw new IllegalArgumentException();
+            }
+        } else if (args.has("goals")) {
             if (args.has("item") || args.has("count") || !args.get("goals").isJsonObject()) throw new IllegalArgumentException();
             JsonObject goals = args.getAsJsonObject("goals");
             if (goals.size() == 0 || goals.size() > MAX_GOALS) throw new IllegalArgumentException();
@@ -91,7 +109,7 @@ public final class ResourceTools {
     }
     private static void registered(String id) {
         ResourceLocation key = ResourceLocation.parse(id);
-        if (!BuiltInRegistries.ITEM.containsKey(key) || BuiltInRegistries.ITEM.get(key) == Items.AIR) throw new IllegalArgumentException();
+        if (!BuiltInRegistries.ITEM.containsKey(key) || BuiltInRegistries.ITEM.get(key) == Items.AIR) throw new NoSuchElementException(id);
     }
     private static JsonObject item(ItemStack stack) {
         JsonObject o = new JsonObject();
@@ -139,7 +157,10 @@ public final class ResourceTools {
             r.add("output", item(output));
             r.addProperty("executable", recipe instanceof CraftingRecipe && !recipe.isSpecial()
                 && (recipe instanceof ShapedRecipe || recipe instanceof ShapelessRecipe) && output.getComponentsPatch().isEmpty());
-            if (recipe instanceof CraftingRecipe c) r.addProperty("needsTable", !c.canCraftInDimensions(2, 2));
+            if (recipe instanceof CraftingRecipe c) {
+                r.addProperty("needsTable", false);
+                r.addProperty("requiredGrid", c.canCraftInDimensions(2, 2) ? 2 : 3);
+            }
             JsonArray ingredients = new JsonArray(); boolean bounded = recipe.getIngredients().size() > 32;
             for (int i = 0; i < Math.min(32, recipe.getIngredients().size()); i++) {
                 ItemStack[] options = recipe.getIngredients().get(i).getItems();
@@ -155,12 +176,12 @@ public final class ResourceTools {
         o.add("recipes", found); o.addProperty("truncated", truncated); o.addProperty("nextOffset", offset + found.size());
         o.addProperty("scanned", scanned); o.addProperty("note", "Generic item ingredients only; dynamic/fluid/energy details require query_jei. Unsupported mod recipes may be skipped."); o.addProperty("processingExecuted", false); return o;
     }
-    private static List<ItemStack> snapshot(ServerPlayer p) {
+    static List<ItemStack> snapshot(ServerPlayer p) {
         List<ItemStack> stock = new ArrayList<>();
         for (int i = 0; i < 36; i++) stock.add(p.getInventory().getItem(i).copy());
         return stock;
     }
-    private static boolean unchanged(ServerPlayer p, List<ItemStack> stock) {
+    static boolean unchanged(ServerPlayer p, List<ItemStack> stock) {
         for (int i = 0; i < 36; i++) if (!ItemStack.matches(stock.get(i), p.getInventory().getItem(i))) return false;
         return true;
     }
@@ -192,51 +213,32 @@ public final class ResourceTools {
         if (execute && p.containerMenu != p.inventoryMenu) return error("close_container_before_crafting");
         List<ItemStack> before = snapshot(p);
         AutoCrafting.Result result = AutoCrafting.prepare(p, goals);
-        BlockPos table = result.needsTable() ? usableTable(p) : null;
-        BlockPos placement = null;
-        if (result.needsTable() && table == null) {
-            Map<String, Integer> withTable = new LinkedHashMap<>(goals);
-            withTable.merge("minecraft:crafting_table", 1, Integer::sum);
-            result = AutoCrafting.prepare(p, withTable);
-            placement = placement(p);
-            if (placement == null) return error("no_safe_crafting_table_location");
-        }
-        List<ItemStack> finalStock = new ArrayList<>();
-        for (var s : result.inventory()) finalStock.add(s.copy());
-        if (placement != null) {
-            // prepare returns the reserved target too. Spend ONLY the extra table, never the goals.
-            boolean removed = false;
-            for (ItemStack s : finalStock) if (!s.isEmpty() && s.is(Items.CRAFTING_TABLE) && s.getComponentsPatch().isEmpty()) {
-                s.shrink(1); removed = true; break;
-            }
-            if (!removed) return error("table_reservation_failed");
-        }
         List<ItemStack> packed;
-        try { packed = pack(finalStock, p.getInventory().getMaxStackSize()); }
+        try { packed = pack(result.inventory(), p.getInventory().getMaxStackSize()); }
         catch (IllegalArgumentException e) { return error("insufficient_inventory_capacity"); }
         JsonObject o = ok(); o.addProperty("simulated", !execute); o.addProperty("crafts", result.crafts());
-        o.addProperty("needsTable", result.needsTable()); o.addProperty("willPlaceTable", placement != null);
+        o.addProperty("needsTable", result.grid() == AutoCrafting.Grid.NEARBY_TABLE); o.addProperty("willPlaceTable", false);
+        o.addProperty("requires3x3", result.requires3x3());
+        o.addProperty("craftingGrid",result.grid().size);
+        o.addProperty("craftingSource",result.grid().name().toLowerCase(Locale.ROOT));
+        JsonObject withdrawal=new JsonObject();
+        result.withdrawals().forEach((item,n)->withdrawal.addProperty(BuiltInRegistries.ITEM.getKey(item).toString(),n));
+        o.add("executorMaterials",withdrawal);
         o.add("goals", new Gson().toJsonTree(goals));
         JsonArray inventory = new JsonArray(); for (ItemStack s : packed) inventory.add(item(s)); o.add("resultInventory", inventory);
-        if (table != null) o.add("table", position(table));
-        if (placement != null) o.add("tablePlacement", position(placement));
         if (!execute) return o;
         // Preserve exact inventory slots for a no-op, including the entirely empty inventory case.
-        if (result.crafts() == 0 && placement == null) { o.addProperty("committed", false); return o; }
+        if (result.crafts() == 0 && result.withdrawals().isEmpty()) { o.addProperty("committed", false); return o; }
         if (!unchanged(p, before)) return error("inventory_changed");
-        if (placement != null) {
-            BlockState state = Blocks.CRAFTING_TABLE.defaultBlockState();
-            if (!safePlacement(p, placement)
-                || BlockEvent.PLACE.invoker().placeBlock(p.serverLevel(), placement, state, p).isFalse()) return error("table_placement_denied");
-            // Event handlers can mutate inventory or world. Revalidate after they return.
-            if (!unchanged(p, before) || !p.isAlive() || !p.mayBuild() || p.containerMenu != p.inventoryMenu
-                || !safePlacement(p, placement)) return error("state_changed_during_placement");
-            if (!p.serverLevel().setBlock(placement, state, 3)) return error("table_placement_failed");
-            if (!unchanged(p, before) || !p.serverLevel().getBlockState(placement).is(Blocks.CRAFTING_TABLE)) {
-                // setBlock callbacks have uncertain effects. Never claim an atomic success or retry.
-                JsonObject failure = error("table_placement_partial_possible"); failure.addProperty("partialPossible", true); return failure;
-            }
-        } else if (result.needsTable() && (table == null || !tableAllowed(p, table))) return error("table_no_longer_available");
+        if (result.grid() == AutoCrafting.Grid.NEARBY_TABLE) {
+            o.add("craftingTable",position(WorkbenchCrafting.execute(p,result)));
+            JsonArray actual = new JsonArray();
+            for (var stack : snapshot(p)) if (!stack.isEmpty()) actual.add(item(stack));
+            o.add("resultInventory",actual);
+            o.addProperty("committed",true);
+            return o;
+        }
+        AutoCrafting.claimInputs(p,result);
         // No AutoCrafting.commit: it drops overflow. Capacity was checked, and each slot gets a copy.
         for (int i = 0; i < 36; i++) p.getInventory().setItem(i, i < packed.size() ? packed.get(i).copy() : ItemStack.EMPTY);
         p.getInventory().setChanged(); p.inventoryMenu.broadcastChanges();
@@ -245,29 +247,6 @@ public final class ResourceTools {
     private static boolean inArea(ServerPlayer p, BlockPos pos) {
         var level = p.serverLevel();
         return !level.isOutsideBuildHeight(pos) && level.hasChunkAt(pos) && level.getWorldBorder().isWithinBounds(pos);
-    }
-    private static boolean tableAllowed(ServerPlayer p, BlockPos pos) {
-        return inArea(p, pos) && p.serverLevel().mayInteract(p, pos)
-            && p.serverLevel().getBlockState(pos).is(Blocks.CRAFTING_TABLE);
-    }
-    private static BlockPos usableTable(ServerPlayer p) {
-        for (BlockPos pos : BlockPos.betweenClosed(p.blockPosition().offset(-4,-2,-4), p.blockPosition().offset(4,2,4)))
-            if (tableAllowed(p, pos)) return pos.immutable();
-        return null;
-    }
-    private static boolean safePlacement(ServerPlayer p, BlockPos pos) {
-        var level = p.serverLevel();
-        if (!p.isAlive() || p.isSpectator() || !p.mayBuild() || !inArea(p, pos) || !inArea(p, pos.below())
-            || !level.mayInteract(p, pos) || !level.getBlockState(pos).isAir()
-            || !level.getFluidState(pos).isEmpty() || level.getBlockEntity(pos) != null
-            || !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return false;
-        var bounds = Blocks.CRAFTING_TABLE.defaultBlockState().getCollisionShape(level, pos).bounds().move(pos);
-        return !bounds.intersects(p.getBoundingBox()) && level.getEntities(p, bounds, e -> !e.isSpectator()).isEmpty();
-    }
-    private static BlockPos placement(ServerPlayer p) {
-        for (BlockPos pos : BlockPos.betweenClosed(p.blockPosition().offset(-3,-1,-3), p.blockPosition().offset(3,1,3)))
-            if (safePlacement(p, pos)) return pos.immutable();
-        return null;
     }
     private static JsonObject position(BlockPos pos) {
         JsonObject o = new JsonObject(); o.addProperty("x", pos.getX()); o.addProperty("y", pos.getY()); o.addProperty("z", pos.getZ()); return o;
@@ -297,6 +276,16 @@ public final class ResourceTools {
             // A public block-state signal, NOT an assertion about contents, ownership or availability.
             station.addProperty("permissionScope", "vanilla_region_check_only_mod_interaction_may_still_deny"); found.add(station);
         }
+        var grid=AutoCrafting.Grid.forPlayer(p);
+        if (grid == AutoCrafting.Grid.NO_UNIT || grid == AutoCrafting.Grid.EXECUTION_UNIT) {
+            var tables = WorkbenchCrafting.reachableTables(p);
+            if (!tables.isEmpty()) {
+                o.add("nearbyCraftingTable",position(tables.getFirst().getBlockPos()));
+                if (grid == AutoCrafting.Grid.NO_UNIT) grid = AutoCrafting.Grid.NEARBY_TABLE;
+            }
+        }
+        o.addProperty("craftingGrid",grid.size);
+        o.addProperty("craftingSource",grid.name().toLowerCase(Locale.ROOT));
         o.add("workstations", found); o.addProperty("scanned", scanned); o.addProperty("skippedUnloadedOrOutside", skipped);
         o.addProperty("truncated", truncated); o.addProperty("verticalRadius", 2); return o;
     }

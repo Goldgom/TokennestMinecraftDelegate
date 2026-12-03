@@ -13,4 +13,7 @@ public record BuildAnchor(String session,BlockPos origin,String dimension,String
         if(blockLimit!=requestedLimit)throw new IllegalArgumentException("建造途中限制改变，请开始新的请求");
         return this;
     }
+    public BuildAnchor renew(long nextExpires) {
+        return new BuildAnchor(session,origin,dimension,facing,blockLimit,Math.max(expires,nextExpires));
+    }
 }

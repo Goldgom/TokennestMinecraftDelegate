@@ -1,0 +1,32 @@
+{
+  "category": "aibotassist:guide_mode2",
+  "x": 8,
+  "y": 0,
+  "icon": "aibotassist:orchestration_chip",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode2.mode2_next_tier.name",
+  "description": "book.aibotassist.handbook.guide_mode2.mode2_next_tier.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode2.mode2_next_tier.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_next_tier.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode2.mode2_next_tier.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_next_tier.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode2/mode2_wireless_data"
+    },
+    {
+      "entry": "aibotassist:guide_mode2/mode2_item_logistics"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aibotassist:block/server_casing_top",
+    "side": "aibotassist:block/data_interface"
+  }
+}

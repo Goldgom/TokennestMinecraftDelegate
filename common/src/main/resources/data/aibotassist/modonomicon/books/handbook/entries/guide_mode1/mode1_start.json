@@ -1,0 +1,27 @@
+{
+  "category": "aibotassist:guide_mode1",
+  "x": 0,
+  "y": 0,
+  "icon": "aibotassist:operation_terminal",
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode1.mode1_start.name",
+  "description": "book.aibotassist.handbook.guide_mode1.mode1_start.desc",
+  "pages": [
+    {
+      "type": "modonomicon:image",
+      "border": true,
+      "images": [
+        "aibotassist:textures/gui/handbook/welcome_hero.png"
+      ],
+      "title": "book.aibotassist.handbook.guide_mode1.mode1_start.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode1.mode1_start.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode1.mode1_start.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode1.mode1_start.p1.text"
+    }
+  ]
+}

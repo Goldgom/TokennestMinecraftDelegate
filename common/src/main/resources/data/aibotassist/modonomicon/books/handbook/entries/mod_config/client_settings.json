@@ -1,0 +1,29 @@
+{
+  "category": "aibotassist:mod_config",
+  "x": 2,
+  "y": -1,
+  "icon": "minecraft:comparator",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_config.client_settings.name",
+  "description": "book.aibotassist.handbook.mod_config.client_settings.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.client_settings.p0.title",
+      "text": "book.aibotassist.handbook.mod_config.client_settings.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.client_settings.p1.title",
+      "text": "book.aibotassist.handbook.mod_config.client_settings.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:mod_config/connect_providers"
+    }
+  ]
+}

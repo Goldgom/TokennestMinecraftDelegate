@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "aibotassist:block/servo_actuator_arm",
+    "base": "aibotassist:block/servo_actuator",
+    "arm": "aibotassist:block/servo_actuator_arm",
+    "side": "aibotassist:block/actuator_casing_side"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 6, 16],
+      "faces": {
+        "down":  {"uv": [0, 0, 16, 16], "texture": "#base", "cullface": "down"},
+        "up":    {"uv": [0, 0, 16, 16], "texture": "#base"},
+        "north": {"uv": [0, 10, 16, 16], "texture": "#side"},
+        "south": {"uv": [0, 10, 16, 16], "texture": "#side"},
+        "west":  {"uv": [0, 10, 16, 16], "texture": "#side"},
+        "east":  {"uv": [0, 10, 16, 16], "texture": "#side"}
+      }
+    },
+    {
+      "from": [4, 6, 5],
+      "to": [12, 13, 13],
+      "faces": {
+        "up":    {"uv": [4, 4, 12, 12], "texture": "#base"},
+        "north": {"uv": [4, 3, 12, 10], "texture": "#arm"},
+        "south": {"uv": [4, 3, 12, 10], "texture": "#arm"},
+        "west":  {"uv": [4, 3, 12, 10], "texture": "#arm"},
+        "east":  {"uv": [4, 3, 12, 10], "texture": "#arm"}
+      }
+    },
+    {
+      "from": [5, 10, 1],
+      "to": [11, 15, 11],
+      "faces": {
+        "down":  {"uv": [5, 1, 11, 11], "texture": "#arm"},
+        "up":    {"uv": [5, 1, 11, 11], "texture": "#arm"},
+        "north": {"uv": [5, 5, 11, 10], "texture": "#base"},
+        "south": {"uv": [5, 5, 11, 10], "texture": "#arm"},
+        "west":  {"uv": [1, 5, 11, 10], "texture": "#arm"},
+        "east":  {"uv": [1, 5, 11, 10], "texture": "#arm"}
+      }
+    }
+  ]
+}

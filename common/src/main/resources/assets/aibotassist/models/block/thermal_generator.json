@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "aibotassist:block/thermal_generator",
+    "side": "aibotassist:block/server_casing_side",
+    "top": "aibotassist:block/server_casing_top"
+  }
+}

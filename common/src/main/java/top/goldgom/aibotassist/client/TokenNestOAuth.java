@@ -1,5 +1,6 @@
 package top.goldgom.aibotassist.client;
 
+import top.goldgom.aibotassist.AIBotAssist;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
@@ -54,7 +55,7 @@ public final class TokenNestOAuth {
         return query;
     }
     public static String registrationInfo(String clientId) {
-        return "name: AI Bot Assist\nclient_id: " + clientId + "\nredirect_uri: " + REGISTERED_REDIRECT_URI
+        return "name: " + AIBotAssist.PRODUCT_NAME + "\nclient_id: " + clientId + "\nredirect_uri: " + REGISTERED_REDIRECT_URI
             + "\nscopes: " + SCOPES + "\nclient_type: public\ngrant_types: authorization_code refresh_token"
             + "\nresponse_type: code\nPKCE: S256\ntoken_endpoint_auth_method: none"
             + "\nauthorization_endpoint: " + ISSUER + "/oauth/authorize"

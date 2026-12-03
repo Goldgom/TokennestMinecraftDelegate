@@ -67,13 +67,20 @@ public final class WorldSnapshots {
         if(a.has("path"))for(String key:a.get("path").getAsString().split("/")){if(key.isEmpty())continue;if(selected instanceof CompoundTag c)selected=c.get(key);else if(selected instanceof ListTag l)selected=l.get(Integer.parseInt(key));else return AdvancedTools.error("invalid_nbt_path");if(selected==null)return AdvancedTools.error("nbt_path_not_found");}
         String text=selected.toString();int offset=ResourceTools.integer(a,"offset",0,0,Integer.MAX_VALUE);int start=Math.min(offset,text.length()),end=Math.min(start+12000,text.length());JsonObject o=status(s);o.addProperty("snbt",DiagnosticFiles.redact(text.substring(start,end)));o.addProperty("next_offset",end);o.addProperty("total_chars",text.length());o.addProperty("truncated",end<text.length());return o;
     }
-    private static JsonObject status(Snapshot s){JsonObject o=new JsonObject();o.addProperty("status",s.status);o.addProperty("snapshot_id",s.id);o.addProperty("copied_files",s.copied);o.addProperty("bytes",s.bytes);o.addProperty("changed_during_copy",s.changed);o.addProperty("skipped_files",s.skipped);o.addProperty("started_at",s.started);o.addProperty("finished_at",s.finished);o.addProperty("consistency","保存后后台复制整个存档；游戏继续运行，非原子备份，文件可能跨tick。session.lock与符号链接不复制。不能把此副本当成停服一致性备份。");o.addProperty("retention","每玩家每服务器会话复用一个快照；副本保留在存档父目录.aibotassist-snapshots，重启后可由管理员手动归档/删除。");return o;}
+    private static JsonObject status(Snapshot s){JsonObject o=new JsonObject();o.addProperty("status",s.status);o.addProperty("snapshot_id",s.id);o.addProperty("copied_files",s.copied);o.addProperty("bytes",s.bytes);o.addProperty("changed_during_copy",s.changed);o.addProperty("skipped_files",s.skipped);o.addProperty("started_at",s.started);o.addProperty("finished_at",s.finished);o.addProperty("consistency","保存后后台复制整个存档；游戏继续运行，非原子备份，文件可能跨tick。排除任务记忆目录、session.lock与符号链接。不能把此副本当成停服一致性备份。");o.addProperty("retention","每玩家每服务器会话复用一个快照；副本保留在存档父目录.aibotassist-snapshots，重启后可由管理员手动归档/删除。");return o;}
     static void copy(Snapshot s){
         try{
             Files.createDirectories(s.destination.resolve("save"));
             try(var manifest=Files.newBufferedWriter(s.destination.resolve("manifest.jsonl"))){
                 Files.walkFileTree(s.source,new SimpleFileVisitor<Path>(){
-                    @Override public FileVisitResult preVisitDirectory(Path dir,BasicFileAttributes attrs)throws IOException{if(!dir.toRealPath().startsWith(s.source)){s.skipped++;return FileVisitResult.SKIP_SUBTREE;}Files.createDirectories(s.destination.resolve("save").resolve(s.source.relativize(dir)));return FileVisitResult.CONTINUE;}
+                    @Override public FileVisitResult preVisitDirectory(Path dir,BasicFileAttributes attrs)throws IOException {
+                        Path relative=s.source.relativize(dir);
+                        if (relative.equals(Path.of("aibotassist","memorys")) || !dir.toRealPath().startsWith(s.source)) {
+                            s.skipped++;return FileVisitResult.SKIP_SUBTREE;
+                        }
+                        Files.createDirectories(s.destination.resolve("save").resolve(relative));
+                        return FileVisitResult.CONTINUE;
+                    }
                     @Override public FileVisitResult visitFile(Path file,BasicFileAttributes before)throws IOException{
                         if(!before.isRegularFile()||!file.toRealPath().startsWith(s.source)||file.getFileName().toString().equals("session.lock")){s.skipped++;return FileVisitResult.CONTINUE;}
                         Path relative=s.source.relativize(file),target=s.destination.resolve("save").resolve(relative);

@@ -1,0 +1,112 @@
+{
+  "type": "modonomicon:dense",
+  "pattern": [
+    [
+      "____",
+      "_A__",
+      "__B_",
+      "_A__",
+      "____"
+    ],
+    [
+      "____",
+      "CDD_",
+      "EFCB",
+      "CGD_",
+      "____"
+    ],
+    [
+      "_AH_",
+      "AFIA",
+      "FJJF",
+      "AFKA",
+      "_AD_"
+    ],
+    [
+      "_LA_",
+      "MDND",
+      "0NCO",
+      "MDND",
+      "_PA_"
+    ]
+  ],
+  "mapping": {
+    "0": {
+      "type": "modonomicon:blockstate",
+      "block": "aibotassist:operation_terminal[facing=north]"
+    },
+    "A": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:cooling_column"
+    },
+    "B": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:cryo_condenser"
+    },
+    "C": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:neural_bus"
+    },
+    "D": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:server_casing"
+    },
+    "E": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:power_management",
+      "display": "aibotassist:power_management[facing=north]"
+    },
+    "F": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:server_glass"
+    },
+    "G": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:data_module",
+      "display": "aibotassist:data_module[facing=east]"
+    },
+    "H": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:cooling_port",
+      "display": "aibotassist:cooling_port[facing=west]"
+    },
+    "I": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:ascend_compute",
+      "display": "aibotassist:ascend_compute[facing=west]"
+    },
+    "J": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:matrix_core"
+    },
+    "K": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:ascend_compute",
+      "display": "aibotassist:ascend_compute[facing=east]"
+    },
+    "L": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:energy_input",
+      "display": "aibotassist:energy_input[facing=west]"
+    },
+    "M": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:ascend_compute",
+      "display": "aibotassist:ascend_compute[facing=north]"
+    },
+    "N": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:memory_vault"
+    },
+    "O": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:ascend_compute",
+      "display": "aibotassist:ascend_compute[facing=south]"
+    },
+    "P": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:item_exchange",
+      "display": "aibotassist:item_exchange[facing=east]"
+    }
+  }
+}

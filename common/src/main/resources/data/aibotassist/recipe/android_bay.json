@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "EAE",
+    "IRI"
+  ],
+  "key": {
+    "I": {"item": "minecraft:iron_ingot"},
+    "G": {"item": "minecraft:gold_ingot"},
+    "E": {"item": "minecraft:ender_pearl"},
+    "A": {"item": "minecraft:armor_stand"},
+    "R": {"item": "minecraft:redstone_block"}
+  },
+  "result": {"id": "aibotassist:android_bay", "count": 1}
+}

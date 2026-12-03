@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"aibotassist_station_test","version":"1","environment":"*","entrypoints":{"client":["top.goldgom.aibotassist.FabricMapClientSmoke"],"fabric-gametest":["top.goldgom.aibotassist.WorkstationGameTest"]},"depends":{"aibotassist":"*","fabric-gametest-api-v1":"*"}}

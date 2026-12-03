@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IQI",
+    "LBL",
+    "ISI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "B": {
+      "item": "minecraft:bookshelf"
+    },
+    "S": {
+      "item": "aibotassist:server_casing"
+    }
+  },
+  "result": {
+    "id": "aibotassist:memory_vault",
+    "count": 2
+  }
+}

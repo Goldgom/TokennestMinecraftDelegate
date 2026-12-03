@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "top.goldgom.aibotassist.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HotWaterFluidTypeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

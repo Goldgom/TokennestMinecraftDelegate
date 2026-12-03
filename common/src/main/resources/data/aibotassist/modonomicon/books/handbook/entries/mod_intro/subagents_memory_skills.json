@@ -1,0 +1,32 @@
+{
+  "category": "aibotassist:mod_intro",
+  "x": 6,
+  "y": 0,
+  "icon": "aibotassist:orchestration_chip",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_intro.subagents_memory_skills.name",
+  "description": "book.aibotassist.handbook.mod_intro.subagents_memory_skills.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_intro.subagents_memory_skills.p0.title",
+      "text": "book.aibotassist.handbook.mod_intro.subagents_memory_skills.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_intro.subagents_memory_skills.p1.title",
+      "text": "book.aibotassist.handbook.mod_intro.subagents_memory_skills.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:mod_intro/vision_and_fakeplayer"
+    },
+    {
+      "entry": "aibotassist:mod_intro/recipes_ponder_tree"
+    }
+  ]
+}

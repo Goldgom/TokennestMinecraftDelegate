@@ -1,0 +1,16 @@
+{
+  "name": "book.aibotassist.handbook.guide_mode1.name",
+  "description": "book.aibotassist.handbook.guide_mode1.desc",
+  "icon": "minecraft:compass",
+  "sort_number": 2,
+  "display_mode": "node",
+  "background": "aibotassist:textures/gui/handbook/bg_starfield.png",
+  "entry_textures": "modonomicon:textures/gui/entry_textures.png",
+  "condition": {
+    "type": "aibotassist:game_mode",
+    "tiers": [
+      1
+    ],
+    "tooltip": "book.aibotassist.handbook.cond.mode1"
+  }
+}

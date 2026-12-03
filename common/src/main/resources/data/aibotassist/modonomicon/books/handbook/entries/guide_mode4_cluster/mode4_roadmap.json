@@ -1,0 +1,24 @@
+{
+  "category": "aibotassist:guide_mode4_cluster",
+  "x": 0,
+  "y": 0,
+  "icon": "aibotassist:matrix_core",
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode4_cluster.mode4_roadmap.name",
+  "description": "book.aibotassist.handbook.guide_mode4_cluster.mode4_roadmap.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_cluster.mode4_roadmap.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_roadmap.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_cluster.mode4_roadmap.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_roadmap.p1.text"
+    }
+  ]
+}

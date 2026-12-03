@@ -1,0 +1,35 @@
+{
+  "category": "aibotassist:mod_config",
+  "x": 4,
+  "y": 1,
+  "icon": "aibotassist:matrix_core",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_config.game_modes_overview.name",
+  "description": "book.aibotassist.handbook.mod_config.game_modes_overview.desc",
+  "pages": [
+    {
+      "type": "modonomicon:image",
+      "border": true,
+      "images": [
+        "aibotassist:textures/gui/handbook/tier_ladder.png"
+      ],
+      "title": "book.aibotassist.handbook.mod_config.game_modes_overview.p0.title",
+      "text": "book.aibotassist.handbook.mod_config.game_modes_overview.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.game_modes_overview.p1.title",
+      "text": "book.aibotassist.handbook.mod_config.game_modes_overview.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:mod_config/client_settings"
+    },
+    {
+      "entry": "aibotassist:mod_config/skills_and_extensions"
+    }
+  ]
+}

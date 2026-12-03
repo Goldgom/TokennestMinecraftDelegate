@@ -1,0 +1,35 @@
+{
+  "category": "aibotassist:guide_mode4_cluster",
+  "x": 4,
+  "y": 1,
+  "icon": "aibotassist:ascend_compute",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.name",
+  "description": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.p1.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.p2.title",
+      "text": "book.aibotassist.handbook.guide_mode4_cluster.mode4_model_power.p2.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode4_cluster/mode4_optical_cluster"
+    }
+  ]
+}

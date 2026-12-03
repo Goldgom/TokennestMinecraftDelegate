@@ -28,7 +28,25 @@ public final class LocalCredentials {
         byte[] plain=payload.getBytes(StandardCharsets.UTF_8);if(plain.length>max-28)throw new IllegalArgumentException("Local record too large");
         byte[] iv=new byte[12];new SecureRandom().nextBytes(iv);Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.ENCRYPT_MODE,new SecretKeySpec(key(),"AES"),new GCMParameterSpec(128,iv));cipher.updateAAD(scope.getBytes(StandardCharsets.US_ASCII));
         byte[] encrypted=cipher.doFinal(plain);byte[] data=new byte[12+encrypted.length];System.arraycopy(iv,0,data,0,12);System.arraycopy(encrypted,0,data,12,encrypted.length);
-        Path target=file(scope),temp=Files.createTempFile(root,"save-",".tmp");try{restrict(temp);Files.write(temp,data);try{Files.move(temp,target,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}catch(AtomicMoveNotSupportedException e){Files.move(temp,target,StandardCopyOption.REPLACE_EXISTING);}restrict(target);}finally{Files.deleteIfExists(temp);}
+        Path target=file(scope),temp=Files.createTempFile(root,"save-",".tmp");
+        try{
+            restrict(temp);Files.write(temp,data);
+            moveWithWindowsRetry(temp,target);
+            restrict(target);
+        }finally{Files.deleteIfExists(temp);}
+    }
+    private static void moveWithWindowsRetry(Path temp,Path target)throws java.io.IOException{
+        long[] waits={25L,50L,100L};
+        for(int i=0;;i++){
+            try{
+                try{Files.move(temp,target,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}
+                catch(AtomicMoveNotSupportedException e){Files.move(temp,target,StandardCopyOption.REPLACE_EXISTING);}
+                return;
+            }catch(AccessDeniedException transientLock){
+                if(i>=waits.length)throw transientLock;
+                try{Thread.sleep(waits[i]);}catch(InterruptedException ie){Thread.currentThread().interrupt();throw transientLock;}
+            }
+        }
     }
     public synchronized Secret load(String scope)throws Exception{
         String json=loadPayload(scope,32768);return json==null?null:new Gson().fromJson(json,Secret.class);

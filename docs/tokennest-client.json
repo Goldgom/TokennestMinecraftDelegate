@@ -1,5 +1,5 @@
 {
-  "name": "AI Bot Assist",
+  "name": "TokennestMinecraftDelegate",
   "redirect_uris": ["http://127.0.0.1/aibotassist/callback"],
   "allowed_scopes": ["api", "offline_access", "groups:read"],
   "enabled": true

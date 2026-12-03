@@ -1,13 +1,33 @@
 plugins { id 'com.github.johnrengelman.shadow' }
 architectury { platformSetupLoomIde(); fabric() }
+sourceSets.test.java.srcDir(rootProject.file('common/src/clientTest/java'))
 configurations {
     common
     shadowCommon
+    testCompileClasspath.extendsFrom common
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
     developmentFabric.extendsFrom common
 }
+repositories {
+    exclusiveContent {
+        forRepository { maven { url 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    exclusiveContent {
+        forRepository { maven { url 'https://maven.ladysnake.org/releases' } }
+        filter { includeGroup 'org.ladysnake.cardinal-components-api' }
+    }
+    exclusiveContent {
+        forRepository { maven { url 'https://dl.cloudsmith.io/public/klikli-dev/mods/maven/' } }
+        filter { includeGroup 'com.klikli_dev' }
+    }
+}
 dependencies {
+    modCompileOnly('org.ladysnake.cardinal-components-api:cardinal-components-base:6.1.1') { transitive = false }
+    modCompileOnly('maven.modrinth:trinkets:3.10.0') { transitive = false }
+    include modImplementation('com.klikli_dev:modonomicon-1.21.1-fabric:1.122.0') { transitive = false }
+    include modImplementation('teamreborn:energy:4.1.0')
     modImplementation 'net.fabricmc:fabric-loader:0.16.10'
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.115.1+1.21.1'
     modImplementation 'dev.architectury:architectury-fabric:13.0.8'
@@ -15,6 +35,50 @@ dependencies {
     include 'net.fabricmc.fabric-api:fabric-api:0.115.1+1.21.1'
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowCommon(project(path: ':common', configuration: 'transformProductionFabric')) { transitive = false }
+    if (providers.gradleProperty('withDebugMods').map { it.toBoolean() }.getOrElse(true)
+            && gradle.startParameter.taskNames.any { it == 'runClient' || it == ':fabric:runClient' }) {
+        modLocalRuntime('maven.modrinth:emi:on5GT1qh') { transitive = false }
+        modLocalRuntime('maven.modrinth:jade:adpNvTZS') { transitive = false }
+    }
+}
+loom.runs.create('stationTest') {
+    server()
+    name 'Survival workstation game tests'
+    runDir 'build/station-test-world'
+    vmArg '-Dfabric-api.gametest'
+    vmArg '-Dfabric-api.gametest.report-file=reports/game-tests.xml'
+    vmArg "-Dfabric.addMods=${layout.buildDirectory.file('station-tests.jar').get().asFile.absolutePath}"
+}
+tasks.register('stationTestMod', Jar) {
+    dependsOn testClasses
+    archiveFileName = 'station-tests.jar'
+    destinationDirectory = layout.buildDirectory
+    from sourceSets.test.output
+}
+loom.runs.create('mapClient') {
+    client()
+    runDir 'build/map-client'
+    programArgs '--quickPlaySingleplayer', 'GuideSmoke'
+    vmArgs '-Daibotassist.mapSmoke=true', "-Dfabric.addMods=${layout.buildDirectory.file('station-tests.jar').get().asFile.absolutePath}"
+}
+tasks.named('runMapClient') {
+    dependsOn 'stationTestMod'
+    doFirst {
+        def run = layout.buildDirectory.dir('map-client').get().asFile
+        def save = new File(run, 'saves/GuideSmoke')
+        if (!new File(save, 'level.dat').isFile()) {
+            def fixture = layout.buildDirectory.dir('station-test-world/world').get().asFile
+            if (!new File(fixture, 'level.dat').isFile()) throw new GradleException('Run :fabric:runStationTest first.')
+            copy { from fixture; into save; exclude 'session.lock' }
+        }
+        def options = new File(run, 'options.txt')
+        if (!options.exists()) options.text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nlang:zh_cn\n'
+    }
+}
+tasks.named('runStationTest') { dependsOn 'stationTestMod' }
+tasks.named('processResources') {
+    inputs.property 'modVersion', project.version
+    filesMatching('fabric.mod.json') { expand modVersion: project.version }
 }
 shadowJar { configurations = [project.configurations.shadowCommon]; archiveClassifier = 'dev-shadow' }
-remapJar { inputFile.set shadowJar.archiveFile; dependsOn shadowJar; archiveBaseName = 'aibotassist-fabric' }
+remapJar { inputFile.set shadowJar.archiveFile; dependsOn shadowJar; archiveBaseName = 'tokennestminecraftdelegate-fabric' }

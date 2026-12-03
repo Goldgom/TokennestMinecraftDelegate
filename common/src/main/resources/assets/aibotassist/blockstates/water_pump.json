@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/water_pump"
+    },
+    "facing=east": {
+      "model": "aibotassist:block/water_pump",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aibotassist:block/water_pump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aibotassist:block/water_pump",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "aibotassist:block/water_pump",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "aibotassist:block/water_pump",
+      "x": 90
+    }
+  }
+}

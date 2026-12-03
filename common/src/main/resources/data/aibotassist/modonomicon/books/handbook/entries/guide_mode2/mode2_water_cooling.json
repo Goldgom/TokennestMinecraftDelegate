@@ -1,0 +1,56 @@
+{
+  "category": "aibotassist:guide_mode2",
+  "x": 4,
+  "y": 1,
+  "icon": "aibotassist:cooling_port",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.name",
+  "description": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.desc",
+  "pages": [
+    {
+      "type": "modonomicon:image",
+      "border": true,
+      "images": [
+        "aibotassist:textures/gui/handbook/cooling_loop.png"
+      ],
+      "title": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p0.text"
+    },
+    {
+      "type": "modonomicon:multiblock",
+      "multiblock_id": "aibotassist:cooling_loop_demo",
+      "multiblock_name": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p1.title",
+      "show_visualize_button": true,
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p1.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:water_extractor",
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p2.text",
+      "recipe_id_2": "aibotassist:water_pump"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:fluid_pipe",
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p3.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p4.title",
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p4.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p5.title",
+      "text": "book.aibotassist.handbook.guide_mode2.mode2_water_cooling.p5.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode2/mode2_grade1_tower"
+    }
+  ]
+}

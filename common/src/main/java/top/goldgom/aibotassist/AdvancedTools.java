@@ -13,7 +13,7 @@ import net.minecraft.world.Container;
 
 /** Read-only generic mod introspection and permission-preserving command collaboration. */
 public final class AdvancedTools {
-    public static final Set<String> NAMES=Set.of("query_environment","query_registry","inspect_machine","command_help","run_advanced_command","world_snapshot","read_server_diagnostics");
+    public static final Set<String> NAMES=Set.of("run_server_extension","query_environment","query_registry","inspect_machine","command_help","run_advanced_command","world_snapshot","read_server_diagnostics");
     private AdvancedTools() {}
     public static boolean owner(ServerPlayer p){return p.server.isSingleplayer()&&p.server.getSingleplayerProfile()!=null&&p.getUUID().equals(p.server.getSingleplayerProfile().getId());}
     public static boolean admin(ServerPlayer p){return owner(p)||p.hasPermissions(2);}
@@ -21,6 +21,7 @@ public final class AdvancedTools {
     public static JsonObject error(String message){JsonObject o=new JsonObject();o.addProperty("status","rejected");o.addProperty("reason",message);return o;}
     public static JsonObject handle(ServerPlayer p,String tool,JsonObject a) throws Exception {
         return switch(tool){
+            case "run_server_extension" -> top.goldgom.aibotassist.api.AgentServerExtensions.execute(p,a);
             case "query_environment" -> environment(p);
             case "query_registry" -> registry(a);
             case "inspect_machine" -> machine(p,a);
@@ -36,12 +37,17 @@ public final class AdvancedTools {
         o.addProperty("command_policy","实际玩家权限；不自动提升OP。单人未开启作弊时先在游戏中开启作弊。");
         JsonArray mods=new JsonArray();Platform.getMods().stream().sorted(Comparator.comparing(m->m.getModId())).limit(200).forEach(m->{JsonObject v=new JsonObject();v.addProperty("id",m.getModId());v.addProperty("version",m.getVersion());mods.add(v);});o.add("mods",mods);o.addProperty("mods_truncated",Platform.getMods().size()>200);
         JsonArray types=new JsonArray();BuiltInRegistries.RECIPE_TYPE.keySet().stream().sorted().forEach(id->types.add(id.toString()));o.add("recipe_types",types);
-        o.addProperty("machine_support","通用方块状态、红石、电路库存、配方；模组能量/流体/多方块规则需实际NBT或JEI证据，不能臆测。");return o;
+        o.addProperty("machine_support","通用方块状态、红石、电路库存、配方；模组能量/流体/多方块规则需实际NBT或JEI证据，不能臆测。附近的世界内右键可用 interact_block；远程世界内方块/工具交互在权限与模式允许时可用服务器自带 fakeplayer_control 操作并实测核验（不支持GUI点击）。");return o;
     }
     private static JsonObject registry(JsonObject a){
-        String kind=a.has("kind")?a.get("kind").getAsString():"blocks",query=a.has("query")?a.get("query").getAsString():"";
-        int offset=ResourceTools.integer(a,"offset",0,0,Integer.MAX_VALUE),limit=ResourceTools.integer(a,"limit",20,1,40);
-        var registry=switch(kind){case "blocks"->BuiltInRegistries.BLOCK;case "items"->BuiltInRegistries.ITEM;default->throw new IllegalArgumentException();};
+        String rawKind=a.has("kind")?a.get("kind").getAsString().trim().toLowerCase(Locale.ROOT):"blocks";
+        String kind=switch(rawKind){case "blocks","block"->"blocks";case "items","item"->"items";default->throw new IllegalArgumentException("query_registry的kind须为blocks或items");};
+        String query=a.has("query")?a.get("query").getAsString().trim().toLowerCase(Locale.ROOT):"";
+        int offset=ResourceTools.integer(a,"offset",0,0,Integer.MAX_VALUE);
+        int rawLimit=a.has("limit")&&a.get("limit").isJsonPrimitive()&&a.get("limit").getAsJsonPrimitive().isNumber()?a.get("limit").getAsInt():20;
+        if(rawLimit<1)throw new IllegalArgumentException("limit须大于等于1");
+        int limit=Math.min(40,rawLimit);
+        var registry=kind.equals("blocks")?BuiltInRegistries.BLOCK:BuiltInRegistries.ITEM;
         var keys=registry.keySet().stream().filter(id->id.toString().contains(query)).sorted().toList();JsonArray rows=new JsonArray();
         for(var id:keys.stream().skip(offset).limit(limit).toList()){
             JsonObject row=new JsonObject();row.addProperty("id",id.toString());
@@ -58,6 +64,10 @@ public final class AdvancedTools {
         JsonObject signals=new JsonObject();JsonArray neighbors=new JsonArray();
         for(Direction d:Direction.values()){BlockPos n=pos.relative(d);if(!level.hasChunkAt(n))continue;signals.addProperty(d.getName(),level.getSignal(n,d));JsonObject v=new JsonObject();v.addProperty("side",d.getName());v.addProperty("state",level.getBlockState(n).toString());neighbors.add(v);}
         o.add("incoming_signals",signals);o.add("neighbors",neighbors);o.addProperty("powered",level.hasNeighborSignal(pos));
+        if(state.is(StationBlocks.TERMINAL.get()))
+            o.add("workstation",WorkstationAssembly.inspect(level,pos,SurvivalAccess.settings(p.server).tier));
+        if(state.is(StationBlocks.EXECUTION_UNIT.get()))
+            o.add("execution_unit",WorkstationAssembly.inspectExecutor(level,pos));
         var be=level.getBlockEntity(pos);
         if(be!=null){o.addProperty("block_entity_type",BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType()).toString());
             if(admin(p)){String nbt=be.saveWithFullMetadata(p.registryAccess()).toString();o.addProperty("nbt",DiagnosticFiles.redact(nbt.substring(0,Math.min(10000,nbt.length()))));o.addProperty("nbt_truncated",nbt.length()>10000);

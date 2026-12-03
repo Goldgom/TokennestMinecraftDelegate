@@ -2,6 +2,7 @@ package top.goldgom.aibotassist.client;
 
 import com.google.gson.*;
 import top.goldgom.aibotassist.*;
+import top.goldgom.aibotassist.api.AgentCapability;
 import java.util.function.*;
 
 /** Tool schemas exposed exclusively to the Pi runtime. */
@@ -14,22 +15,9 @@ public final class MinecraftAgent {
     public static JsonArray tools() {
         JsonArray tools=new JsonArray();
         JsonObject observe=new JsonObject();observe.addProperty("type","object");observe.add("properties",new JsonObject());observe.addProperty("additionalProperties",false);
-        add(tools,"observe_world","读取当前模式、库存、朝向、附近地形及设备。返回固定建筑origin的绝对坐标；本次请求后续观察复用原点/朝向，坐标相对该原点，执行用本次观察token。",observe);
-        JsonObject execute=JsonParser.parseString("{\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"plan\":{\"type\":\"object\",\"properties\":{\"reply\":{\"type\":\"string\"},\"blocks\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"},\"z\":{\"type\":\"integer\"},\"block\":{\"type\":\"string\"}},\"required\":[\"x\",\"y\",\"z\",\"block\"]}},\"removals\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"},\"z\":{\"type\":\"integer\"}},\"required\":[\"x\",\"y\",\"z\"]}},\"commands\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"reply\",\"blocks\"]}},\"required\":[\"token\",\"plan\"],\"additionalProperties\":false}").getAsJsonObject();
-        JsonObject placementSchema=execute.getAsJsonObject("properties").getAsJsonObject("plan").getAsJsonObject("properties").getAsJsonObject("blocks").getAsJsonObject("items").getAsJsonObject("properties");
-        JsonObject props=new JsonObject();props.addProperty("type","object");JsonObject str=new JsonObject();str.addProperty("type","string");props.add("additionalProperties",str);placementSchema.add("properties",props);
-        placementSchema.add("nbt",str.deepCopy());
-        JsonObject planSchema=execute.getAsJsonObject("properties").getAsJsonObject("plan");
-        planSchema.add("required",JsonParser.parseString("[\"reply\"]"));
-        planSchema.getAsJsonObject("properties").add("volumes",JsonParser.parseString("""
-            {"type":"array","maxItems":64,"description":"按顺序展开体积，后面的体积覆盖前面的；显式blocks最后覆盖。坐标相对固定origin。",
-             "items":{"type":"object","properties":{
-               "kind":{"type":"string","enum":["box","ellipsoid"]},
-               "from":{"type":"object","properties":{"x":{"type":"integer"},"y":{"type":"integer"},"z":{"type":"integer"}},"required":["x","y","z"]},
-               "to":{"type":"object","properties":{"x":{"type":"integer"},"y":{"type":"integer"},"z":{"type":"integer"}},"required":["x","y","z"]},
-               "block":{"type":"string"}},"required":["kind","from","to","block"],"additionalProperties":false}}
-            """));
-        add(tools,"execute_task","按观察token执行任务并等待服务器终态。默认4096方块操作，上限由设置/观察回执给出，0为不限数量；最多8命令。支持volumes盒体/椭球生成3D造型，服务器分批执行；原点在本轮请求内固定。失败可能部分完成，必须观察后再调整，禁止盲重试。",execute);
+        StationChip.registerTool("observe_world", AgentCapability.PERCEPTION);
+        add(tools,"observe_world","读取当前模式、库存、朝向、脚下真实地表高度ground_y及附近地形。返回固定建筑origin的绝对坐标与相对地面高差ground_offset_y；本次请求后续观察复用原点/朝向，坐标相对该原点，执行用本次观察token。",observe);
+        add(tools,"execute_task","按观察token提交任务。建造由无人机抵达各施工点后执行，返回running时须用get_task_status查询至终态。支持volumes盒体/椭球生成大规模3D或成排结构，也支持blocks逐块精细放置；方块状态直接写在block字符串方括号内（如 minecraft:repeater[facing=west,delay=2]）或state字段，并支持受控NBT。服务器自动分批执行并保持固定原点。若返回partial_possible必须重新观察后再调整。",AgentToolCatalog.planParametersSchema());
         AgentToolCatalog.append(tools);
         return tools;
     }

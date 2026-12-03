@@ -1,0 +1,69 @@
+{
+  "type": "modonomicon:dense",
+  "pattern": [
+    [
+      "___",
+      "_E_",
+      "_F_",
+      "_F_",
+      "_D_"
+    ],
+    [
+      "_I_",
+      "IWI",
+      "ISI",
+      "_P_",
+      "_0_"
+    ],
+    [
+      "_B_",
+      "BBB",
+      "BBB",
+      "_B_",
+      "_B_"
+    ]
+  ],
+  "mapping": {
+    "0": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:cooling_port",
+      "display": "aibotassist:cooling_port[facing=west]"
+    },
+    "E": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:water_extractor",
+      "display": "aibotassist:water_extractor[facing=east]"
+    },
+    "F": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:fluid_pipe",
+      "display": "aibotassist:fluid_pipe[facing=east]"
+    },
+    "D": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:fluid_pipe",
+      "display": "aibotassist:fluid_pipe[facing=down]"
+    },
+    "P": {
+      "type": "modonomicon:block",
+      "block": "aibotassist:water_pump",
+      "display": "aibotassist:water_pump[facing=west]"
+    },
+    "W": {
+      "type": "modonomicon:block",
+      "block": "minecraft:water"
+    },
+    "S": {
+      "type": "modonomicon:display",
+      "display": "aibotassist:hot_water"
+    },
+    "I": {
+      "type": "modonomicon:block",
+      "block": "minecraft:blue_ice"
+    },
+    "B": {
+      "type": "modonomicon:display",
+      "display": "minecraft:polished_deepslate"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "category": "aibotassist:mod_config",
+  "x": 0,
+  "y": 0,
+  "icon": "aibotassist:wireless_terminal",
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_config.connect_providers.name",
+  "description": "book.aibotassist.handbook.mod_config.connect_providers.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.connect_providers.p0.title",
+      "text": "book.aibotassist.handbook.mod_config.connect_providers.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.connect_providers.p1.title",
+      "text": "book.aibotassist.handbook.mod_config.connect_providers.p1.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.connect_providers.p2.title",
+      "text": "book.aibotassist.handbook.mod_config.connect_providers.p2.text"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "command": "/aibot starter_choice mode 2",
+  "permission_level": 0,
+  "max_uses": -1,
+  "suppress_output": true,
+  "success_message": "book.aibotassist.handbook.cmd.starter_mode_2.ok",
+  "allowed_entries": [
+    "aibotassist:mod_intro/welcome"
+  ]
+}

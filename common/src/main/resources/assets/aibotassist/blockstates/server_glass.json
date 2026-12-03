@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "aibotassist:block/server_glass"
+    }
+  }
+}

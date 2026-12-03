@@ -13,6 +13,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** Captures only the Minecraft framebuffer, before menus and the agent panel are drawn. */
 public final class ClientVision {
+    static volatile int stationChips = -1;
     public static final String TOOL="capture_view", MAP_TOOL="capture_map",REMOTE_TOOL="capture_fakeplayer";
     public static boolean isLocalCapture(String tool){return tool.equals(TOOL)||tool.equals(MAP_TOOL);}
     public static boolean isCapture(String tool){return isLocalCapture(tool)||tool.equals(REMOTE_TOOL);}
@@ -21,13 +22,32 @@ public final class ClientVision {
     private static final AtomicReference<Request> pending=new AtomicReference<>();
     private ClientVision() {}
     public static JsonArray tools(boolean server) {
+        top.goldgom.aibotassist.StationChip.registerTool(TOOL, top.goldgom.aibotassist.api.AgentCapability.VISION);
+        top.goldgom.aibotassist.StationChip.registerTool(MAP_TOOL, top.goldgom.aibotassist.api.AgentCapability.VISION);
         JsonArray tools=server?MinecraftAgent.tools():new JsonArray();
         JsonObject tool=new JsonObject();tool.addProperty("type","function");
         JsonObject function=new JsonObject();function.addProperty("name",TOOL);
         function.addProperty("description","截取玩家当前游戏视野的真实图片（含原版HUD、不含菜单及AI对话面板），供支持图片的模型识别可见建筑/地形/物体。不会转动视角，不扫描遮挡后或视野外区域。仅视觉参考，不提供执行token，精确操作仍须observe_world。每轮最多3次；图片只在内存处理并发送当前模型服务。");
         function.add("parameters",JsonParser.parseString("{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}"));
         tool.add("function",function);tools.add(tool);
-        JsonObject mapTool=tool.deepCopy();mapTool.getAsJsonObject("function").addProperty("name",MAP_TOOL);mapTool.getAsJsonObject("function").addProperty("description","截取当前已打开的Xaero World Map界面真实图片（含可见地形及标记）。需要玩家先打开地图，工具不切换界面或解码缓存；与capture_view共用每轮3次预算。图片发送当前模型服务，仅支持图片模型可读。");tools.add(mapTool);ClientIntegrations.append(tools);return tools;
+        JsonObject mapTool=tool.deepCopy();mapTool.getAsJsonObject("function").addProperty("name",MAP_TOOL);mapTool.getAsJsonObject("function").addProperty("description","截取当前已打开的Xaero World Map界面真实图片（含可见地形及标记）。需要玩家先打开地图，工具不切换界面或解码缓存；与capture_view共用每轮3次预算。图片发送当前模型服务，仅支持图片模型可读。");tools.add(mapTool);ClientIntegrations.append(tools,!server || ClientServerApi.supportsMemory);
+        if (server && stationChips >= 0) {
+            boolean anyClientExt = CapabilityExtensions.hasAnyUnlockedClientOperation(stationChips);
+            boolean anyServerExt = CapabilityExtensions.hasAnyUnlockedServerOperation(stationChips);
+            var s = ClientMod.settings;
+            boolean anySkill = top.goldgom.aibotassist.AgentSkills.activeSkills(
+                ClientSettings.customSkillsDirOrNull(),
+                s == null || s.skillsEnabled,
+                s == null ? java.util.Set.of() : s.disabledSkills
+            ).stream().anyMatch(sk -> top.goldgom.aibotassist.StationChip.isUnlocked(stationChips, sk.capability()));
+            tools.asList().removeIf(t -> !top.goldgom.aibotassist.StationChip.available(
+                stationChips,
+                t.getAsJsonObject().getAsJsonObject("function").get("name").getAsString(),
+                anyClientExt,
+                anyServerExt,
+                anySkill));
+        }
+        return tools;
     }
     public static JsonObject capture(JsonObject args,BooleanSupplier valid) throws InterruptedException {
         return capture(args,valid,false);
@@ -35,6 +55,7 @@ public final class ClientVision {
     public static JsonObject capture(JsonObject args,BooleanSupplier valid,boolean map) throws InterruptedException {
         if(args==null || !args.isEmpty())return rejected("capture_view does not accept arguments");
         if(!valid.getAsBoolean())throw new InterruptedException();
+        if(map && !top.goldgom.aibotassist.api.client.AgentClientExtensions.builtinActive("xaeroworldmap"))return rejected("Xaero World Map extension unavailable");
         Request request=new Request(valid,new CompletableFuture<>(),map);
         if(!pending.compareAndSet(null,request))return rejected("A view capture is already pending");
         try {

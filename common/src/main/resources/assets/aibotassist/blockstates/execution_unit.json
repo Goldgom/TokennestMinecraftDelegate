@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/execution_unit"
+    },
+    "facing=east": {
+      "model": "aibotassist:block/execution_unit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aibotassist:block/execution_unit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aibotassist:block/execution_unit",
+      "y": 270
+    }
+  }
+}

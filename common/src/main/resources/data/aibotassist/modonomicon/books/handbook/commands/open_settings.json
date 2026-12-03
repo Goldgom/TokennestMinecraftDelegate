@@ -1,0 +1,13 @@
+{
+  "command": "/aibot ui settings",
+  "permission_level": 0,
+  "max_uses": -1,
+  "suppress_output": true,
+  "success_message": "book.aibotassist.handbook.cmd.open_settings.ok",
+  "allowed_entries": [
+    "aibotassist:guide_mode1/mode1_start",
+    "aibotassist:mod_config/client_settings",
+    "aibotassist:mod_config/connect_providers",
+    "aibotassist:mod_intro/welcome"
+  ]
+}

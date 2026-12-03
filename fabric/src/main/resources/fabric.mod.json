@@ -1,1 +1,27 @@
-{"schemaVersion":1,"id":"aibotassist","version":"0.2.0","name":"AI Bot Assist","environment":"*","entrypoints":{"main":["top.goldgom.aibotassist.fabric.FabricMod"],"client":["top.goldgom.aibotassist.fabric.FabricClient"],"jei_mod_plugin":["top.goldgom.aibotassist.client.compat.JeiAccess"]},"depends":{"fabricloader":">=0.16.0","minecraft":"~1.21.1","java":">=21","architectury":">=13.0.8","fabric-api":"*"}}
+{
+  "schemaVersion": 1,
+  "id": "aibotassist",
+  "version": "${modVersion}",
+  "name": "TokennestMinecraftDelegate",
+  "license": "AGPL-3.0-only",
+  "contact": {
+    "sources": "https://github.com/Goldgom/TokennestMinecraftDelegate",
+    "issues": "https://github.com/Goldgom/TokennestMinecraftDelegate/issues"
+  },
+  "icon": "assets/aibotassist/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["top.goldgom.aibotassist.fabric.FabricMod"],
+    "client": ["top.goldgom.aibotassist.fabric.FabricClient"],
+    "jei_mod_plugin": ["top.goldgom.aibotassist.client.compat.JeiAccess"]
+  },
+  "mixins": ["aibotassist.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "architectury": ">=13.0.8",
+    "modonomicon": ">=1.100.0"
+  }
+}

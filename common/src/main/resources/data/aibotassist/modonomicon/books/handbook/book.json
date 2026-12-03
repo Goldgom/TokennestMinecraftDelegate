@@ -1,0 +1,20 @@
+{
+  "name": "book.aibotassist.handbook.name",
+  "description": "book.aibotassist.handbook.desc",
+  "tooltip": "book.aibotassist.handbook.tooltip",
+  "display_mode": "node",
+  "page_display_mode": "double_page",
+  "generate_book_item": false,
+  "custom_book_item": "aibotassist:guide_book",
+  "model": "aibotassist:guide_book",
+  "auto_add_read_conditions": false,
+  "allow_open_book_with_invalid_links": false,
+  "default_title_color": 794978,
+  "default_text_color": 1710618,
+  "book_text_offset_x": 2,
+  "book_text_offset_width": -4,
+  "book_content_texture": "modonomicon:textures/gui/book_content.png",
+  "book_overview_texture": "modonomicon:textures/gui/book_overview.png",
+  "frame_texture": "modonomicon:textures/gui/book_frame.png",
+  "crafting_texture": "modonomicon:textures/gui/crafting_textures.png"
+}

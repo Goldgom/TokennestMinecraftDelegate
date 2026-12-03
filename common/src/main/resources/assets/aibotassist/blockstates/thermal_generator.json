@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/thermal_generator"
+    },
+    "facing=south": {
+      "model": "aibotassist:block/thermal_generator",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "aibotassist:block/thermal_generator",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "aibotassist:block/thermal_generator",
+      "y": 270
+    }
+  }
+}

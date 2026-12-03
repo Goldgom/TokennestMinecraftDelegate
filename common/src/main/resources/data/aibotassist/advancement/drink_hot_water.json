@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "drink_hot_water": {
+      "conditions": {
+        "item": {
+          "items": "aibotassist:hot_water_bottle"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.aibotassist.drink_hot_water.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "aibotassist:hot_water_bottle"
+    },
+    "title": {
+      "translate": "advancements.aibotassist.drink_hot_water.title"
+    }
+  },
+  "requirements": [
+    [
+      "drink_hot_water"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

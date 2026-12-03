@@ -1,0 +1,9 @@
+{
+  "name": "book.aibotassist.handbook.mod_intro.name",
+  "description": "book.aibotassist.handbook.mod_intro.desc",
+  "icon": "aibotassist:guide_book",
+  "sort_number": 0,
+  "display_mode": "node",
+  "background": "aibotassist:textures/gui/handbook/bg_starfield.png",
+  "entry_textures": "modonomicon:textures/gui/entry_textures.png"
+}

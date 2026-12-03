@@ -7,9 +7,16 @@ architectury { minecraft = '1.21.1' }
 allprojects {
     apply plugin: 'java'
     apply plugin: 'architectury-plugin'
-    group = 'top.goldgom.aibotassist'
-    version = '0.3.0'
-    repositories { maven { url 'https://maven.blamejared.com' }; mavenCentral(); maven { url 'https://maven.neoforged.net/releases/' } }
+    group = 'top.goldgom.tokennestminecraftdelegate'
+    version = rootProject.property('mod_version')
+    repositories {
+        maven {
+            url 'https://maven.blamejared.com'
+            content { includeGroup 'mezz.jei' }
+        }
+        mavenCentral()
+        maven { url 'https://maven.neoforged.net/releases/' }
+    }
     java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
     tasks.withType(Test).configureEach { useJUnitPlatform() }
@@ -20,5 +27,7 @@ subprojects {
     dependencies {
         minecraft 'com.mojang:minecraft:1.21.1'
         mappings loom.officialMojangMappings()
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
 }

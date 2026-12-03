@@ -1,10 +1,18 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="MIT"
+license="AGPL-3.0-only"
+issueTrackerURL="https://github.com/Goldgom/TokennestMinecraftDelegate/issues"
+[[mixins]]
+config="aibotassist.neoforge.mixins.json"
+[[mixins]]
+config="aibotassist.neoforge-fluid.mixins.json"
 [[mods]]
 modId="aibotassist"
-version="0.2.0"
-displayName="AI Bot Assist"
+version="${modVersion}"
+displayName="TokennestMinecraftDelegate"
+displayURL="https://github.com/Goldgom/TokennestMinecraftDelegate"
+logoFile="aibotassist_logo.png"
+logoBlur=false
 [[dependencies.aibotassist]]
 modId="neoforge"
 type="required"
@@ -21,5 +29,11 @@ side="BOTH"
 modId="architectury"
 type="required"
 versionRange="[13.0.8,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.aibotassist]]
+modId="modonomicon"
+type="required"
+versionRange="[1.100.0,)"
 ordering="AFTER"
 side="BOTH"

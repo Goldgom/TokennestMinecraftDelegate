@@ -1,0 +1,130 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "aibotassist:block/fluid_pipe_arm",
+    "arm": "aibotassist:block/fluid_pipe_arm",
+    "collar": "aibotassist:block/fluid_pipe_out_collar"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        4.5,
+        1.5
+      ],
+      "to": [
+        11.5,
+        11.5,
+        4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            0,
+            13,
+            8
+          ],
+          "texture": "#arm"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            8
+          ],
+          "texture": "#arm"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            8
+          ],
+          "texture": "#arm",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            8
+          ],
+          "texture": "#arm",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        3.5,
+        0
+      ],
+      "to": [
+        12.5,
+        12.5,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#collar"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#collar"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            3
+          ],
+          "texture": "#collar"
+        },
+        "down": {
+          "uv": [
+            2,
+            0,
+            14,
+            3
+          ],
+          "texture": "#collar"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            3,
+            14
+          ],
+          "texture": "#collar"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            3,
+            14
+          ],
+          "texture": "#collar"
+        }
+      }
+    }
+  ]
+}

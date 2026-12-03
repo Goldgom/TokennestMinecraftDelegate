@@ -9,7 +9,7 @@ public final class Structures {
     }
     public static Plan create(String kind,int width,int depth,int height,String material,Map<String,String> palette,String facing,int ox,int oy,int oz) {
         if(!palette.keySet().stream().allMatch(Set.of("wall","floor","roof","frame","window")::contains)||!palette.values().stream().allMatch(Plan::validBlockId))throw new IllegalArgumentException("调色板材料无效");
-        if(width<3||width>11||depth<3||depth>11||height<2||height>8||!Plan.validBlockId(material))throw new IllegalArgumentException("尺寸或材料无效");
+        if(width<3||width>64||depth<3||depth>64||height<2||height>64||!Plan.validBlockId(material))throw new IllegalArgumentException("尺寸或材料无效");
         Map<String,Plan.Placement> map=new LinkedHashMap<>();
         for(int x=0;x<width;x++)for(int z=0;z<depth;z++)for(int y=0;y<=height;y++) {
             boolean place=switch(kind) {
@@ -23,7 +23,7 @@ public final class Structures {
             int a=x-width/2,b=z+3,rx,rz;
             switch(facing) {case "north"->{rx=a;rz=-b;}case "east"->{rx=b;rz=a;}case "west"->{rx=-b;rz=a;}case "south"->{rx=a;rz=b;}default->throw new IllegalArgumentException("无效朝向");}
             rx+=ox;rz+=oz;int ry=y+oy;
-            if(Math.abs(rx)>16||Math.abs(ry)>16||Math.abs(rz)>16)throw new IllegalArgumentException("结构超出±16格范围");
+            if(Math.abs((long)rx)>Plan.RADIUS||Math.abs((long)ry)>Plan.RADIUS||Math.abs((long)rz)>Plan.RADIUS)throw new IllegalArgumentException("结构超出建造坐标范围");
             String role="wall";
             if(kind.equals("house")) {
                 if(y==0)role="floor";

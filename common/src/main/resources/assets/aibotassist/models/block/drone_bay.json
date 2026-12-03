@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aibotassist:block/drone_bay_top",
+    "side": "aibotassist:block/drone_bay_side"
+  }
+}

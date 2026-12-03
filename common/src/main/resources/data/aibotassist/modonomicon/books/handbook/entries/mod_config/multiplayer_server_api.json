@@ -1,0 +1,35 @@
+{
+  "category": "aibotassist:mod_config",
+  "x": 4,
+  "y": -1,
+  "icon": "aibotassist:data_interface",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_config.multiplayer_server_api.name",
+  "description": "book.aibotassist.handbook.mod_config.multiplayer_server_api.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.multiplayer_server_api.p0.title",
+      "text": "book.aibotassist.handbook.mod_config.multiplayer_server_api.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.multiplayer_server_api.p1.title",
+      "text": "book.aibotassist.handbook.mod_config.multiplayer_server_api.p1.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.multiplayer_server_api.p2.title",
+      "text": "book.aibotassist.handbook.mod_config.multiplayer_server_api.p2.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:mod_config/client_settings"
+    }
+  ]
+}

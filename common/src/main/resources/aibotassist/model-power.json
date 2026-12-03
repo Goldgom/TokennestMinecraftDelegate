@@ -1,0 +1,70 @@
+{
+  "parameterSources": [
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash","models":[["deepseek-v4-flash",13]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash","models":[["deepseek-v4\\.1-flash",16]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro","models":[["deepseek-v4-pro",49]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-R1","models":[["deepseek-r1(?:-zero)?(?:-671b)?",37]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V3","models":[["deepseek-v3(?:-671b)?",37]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V3.1","models":[["deepseek-v3\\.1(?:-terminus)?",37]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V3.2","models":[["deepseek-v3\\.2(?:-exp|-speciale)?",37]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite","models":[["deepseek-v2-(?:lite(?:-16b)?|16b)",2.4]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-V2","models":[["deepseek-v2(?:-236b)?",21]]},
+    {"source":"https://github.com/deepseek-ai/DeepSeek-V3","models":[["deepseek-v2\\.5(?:-236b)?",21]]},
+    {"source":"https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct","models":[["deepseek-coder-v2(?:-236b)?",21],["deepseek-coder-v2-(?:lite(?:-16b)?|16b)",2.4]]},
+    {"source":"https://deploymentsafety.openai.com/gpt-oss/architecture","models":[["gpt-oss-120b",5.13],["gpt-oss-20b",3.61]]},
+    {"source":"https://qwenlm.github.io/blog/qwen3/","models":[["qwen3-235b",22],["qwen3-30b",3]]},
+    {"source":"https://qwenlm.github.io/blog/qwen3-coder/","models":[["qwen3-coder-480b",35]]},
+    {"source":"https://huggingface.co/Qwen/Qwen3.5-35B-A3B","models":[["qwen3\\.5-35b",3]]},
+    {"source":"https://huggingface.co/Qwen/Qwen3.5-122B-A10B","models":[["qwen3\\.5-122b",10]]},
+    {"source":"https://huggingface.co/Qwen/Qwen3.5-397B-A17B","models":[["qwen3\\.5-397b",17]]},
+    {"source":"https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct","models":[["qwen3-next-80b",3]]},
+    {"source":"https://huggingface.co/Qwen/Qwen3-Coder-Next","models":[["qwen3-coder-next(?:-80b)?",3]]},
+    {"source":"https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct","models":[["qwen3-coder-30b",3]]},
+    {"source":"https://huggingface.co/Qwen/Qwen3.6-35B-A3B","models":[["qwen3\\.6-35b",3]]},
+    {"source":"https://x.ai/news/grok-os","models":[["grok-1(?:-314b)?",78.5]]},
+    {"source":"https://github.com/zai-org/GLM-4.5","models":[["glm-4\\.5-air",12],["glm-4\\.5",32]]},
+    {"source":"https://github.com/zai-org/GLM-5","models":[["glm-5",40]]},
+    {"source":"https://github.com/moonshotai/Kimi-K2","models":[["kimi-k2",32]]},
+    {"source":"https://huggingface.co/moonshotai/Kimi-K2.5","models":[["kimi-k2\\.5",32]]},
+    {"source":"https://huggingface.co/MiniMaxAI/MiniMax-M2","models":[["minimax-m2",10]]},
+    {"source":"https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct","models":[["llama-4-maverick(?:-17b-128e)?",17]]},
+    {"source":"https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct","models":[["llama-4-scout(?:-17b-16e)?",17]]}
+  ],
+  "families": [
+    {
+      "family": "OpenAI", "prefix": "(?:gpt|chatgpt|codex|o[134])(?:-|$)",
+      "source": "https://developers.openai.com/api/docs/models/all",
+      "tiers": [["nano",40], ["o[134]-mini|codex-mini|codex-spark",180], ["mini|luna",100], ["pro|astra|codex-max",1200], ["terra",320], ["sol",600], ["codex",480], ["o[134]|(?:chat)?gpt-[56](?:\\.\\d+)?",600], ["4o",180], ["4(?:\\.\\d+)?",240], ["3\\.5",100]]
+    },
+    {
+      "family": "Claude", "prefix": "claude(?:-|$)",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "tiers": [["mythos|fable",1600], ["opus",1200], ["sonnet",320], ["haiku",100], ["instant",80], ["claude-2(?:\\.\\d+)?",180]]
+    },
+    {
+      "family": "Gemini", "prefix": "gemini(?:-|$)",
+      "source": "https://deepmind.google/models/gemini/",
+      "tiers": [["flash-lite",60], ["flash",100], ["nano",40], ["pro",400], ["ultra",1000], ["hydrogen",180], ["neon",400], ["argon",800], ["carbon",1200]]
+    },
+    {
+      "family": "Grok", "prefix": "grok(?:-|$)",
+      "source": "https://docs.x.ai/developers/models",
+      "tiers": [["multi-agent|heavy",1200], ["mini|code-fast",80], ["fast-non-reasoning|non-reasoning-fast",120], ["fast-reasoning|reasoning-fast",180], ["fast",120], ["non-reasoning",320], ["reasoning",600], ["grok-4(?:\\.\\d+)?",400], ["grok-[23](?:\\.\\d+)?",240]]
+    },
+    {
+      "family": "Qwen", "prefix": "(?:qwen(?:\\d+(?:\\.\\d+)?)?|qwq|qvq)(?:-|$)",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "tiers": [["max",1200], ["plus",320], ["turbo|flash",80], ["long",180], ["qwq|qvq",320]]
+    },
+    {
+      "family": "DeepSeek", "prefix": "deepseek(?:-|$)",
+      "source": "https://api-docs.deepseek.com/updates/",
+      "tiers": [["deepseek-pro",377], ["deepseek-flash|deepseek-chat|deepseek-reasoner",100]]
+    },
+    {
+      "family": "Mistral", "prefix": "(?:mistral|ministral|codestral)(?:-|$)",
+      "source": "https://docs.mistral.ai/getting-started/models",
+      "tiers": [["large",600], ["medium",320], ["small|ministral",100], ["codestral",240]]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "RXR",
+    " C "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:diamond"
+    },
+    "R": {
+      "item": "minecraft:comparator"
+    },
+    "X": {
+      "item": "aibotassist:server_casing"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "aibotassist:data_interface",
+    "count": 1
+  }
+}

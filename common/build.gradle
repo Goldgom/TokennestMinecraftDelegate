@@ -1,10 +1,19 @@
 architectury { common('fabric', 'neoforge') }
+repositories {
+    maven { url 'https://maven.createmod.net'; content { includeGroup 'net.createmod.ponder' } }
+    maven { url 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    exclusiveContent {
+        forRepository { maven { url 'https://dl.cloudsmith.io/public/klikli-dev/mods/maven/' } }
+        filter { includeGroup 'com.klikli_dev' }
+    }
+}
 dependencies {
+    compileOnly('com.klikli_dev:modonomicon-1.21.1-common:1.122.0') { transitive = false }
+    compileOnly('net.createmod.ponder:Ponder-NeoForge-1.21.1:1.0.46') { transitive = false }
+    compileOnly('maven.modrinth:emi:5sIPA1To') { transitive = false }
     modCompileOnly('mezz.jei:jei-1.21.1-common-api:19.21.0.247') { transitive = false }
     modImplementation 'net.fabricmc:fabric-loader:0.16.10'
     modApi 'dev.architectury:architectury:13.0.8'
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 // Build-time only: players receive standalone executables embedded as resources.
@@ -30,5 +39,11 @@ tasks.register('compileBundledPi', Exec) {
     outputs.dir(layout.buildDirectory.dir('generated/pi'))
 }
 sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/pi'))
-tasks.named('processResources') { dependsOn 'compileBundledPi' }
-tasks.named('sourcesJar') { dependsOn 'compileBundledPi'; exclude 'aibotassist/pi/**' }
+tasks.named('processResources') {
+    dependsOn 'compileBundledPi'
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+        rename { 'LICENSE-aibotassist' }
+    }
+}
+tasks.named('sourcesJar') { dependsOn 'compileBundledPi'; exclude 'tokennestminecraftdelegate/pi/**' }

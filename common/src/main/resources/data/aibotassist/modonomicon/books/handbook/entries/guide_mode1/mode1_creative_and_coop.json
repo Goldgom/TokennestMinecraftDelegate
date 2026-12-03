@@ -1,0 +1,29 @@
+{
+  "category": "aibotassist:guide_mode1",
+  "x": 4,
+  "y": -1,
+  "icon": "aibotassist:creative_terminal",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode1.mode1_creative_and_coop.name",
+  "description": "book.aibotassist.handbook.guide_mode1.mode1_creative_and_coop.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode1.mode1_creative_and_coop.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode1.mode1_creative_and_coop.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode1.mode1_creative_and_coop.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode1.mode1_creative_and_coop.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode1/mode1_survival_rules"
+    }
+  ]
+}

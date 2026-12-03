@@ -57,4 +57,41 @@ class ChatSessionStoreTest {
         Files.write(root.resolve(key+".enc"),new byte[ChatSessionStore.MAX_BYTES+1]);assertThrows(IllegalStateException.class,()->store.load(key));
         assertThrows(IllegalArgumentException.class,()->ChatSessionStore.key("",ALICE));
     }
+    @Test void multiSessionIndexMigratesLegacySaveAndIsolatesMultipleThreads()throws Exception{
+        var store=new ChatSessionStore(root);
+        String base=ChatSessionStore.key("world-multi",ALICE);
+        store.save(base,new ChatSessionStore.Transcript(1,List.of(
+            new Message(Role.USER,"帮我用机械动力搭建一个洗矿产线"),
+            new Message(Role.ASSISTANT,"好的，马上规划")),"legacy-draft"));
+
+        // Automatic migration initializes default session with derived title
+        var migrated=store.loadOrInitIndex(base);
+        assertEquals(ChatSessionStore.DEFAULT_SESSION_ID,migrated.activeId());
+        assertEquals(1,migrated.sessions().size());
+        assertEquals("帮我用机械动力搭建一个洗矿产线",migrated.sessions().getFirst().title());
+        assertEquals(2,migrated.sessions().getFirst().messageCount());
+
+        // Create second session thread under same world & player
+        String secondId=ChatSessionStore.newSessionId();
+        String secondKey=ChatSessionStore.sessionKey(base,secondId);
+        assertNotEquals(base,secondKey);
+        store.save(secondKey,transcript("帮我造一个Mek核电站"));
+        var updatedIdx=new ChatSessionStore.SessionIndex(1,secondId,List.of(
+            new ChatSessionStore.SessionMeta(secondId,"Mek核电站工程",100L,200L,1),
+            migrated.sessions().getFirst()));
+        store.saveIndex(base,updatedIdx);
+
+        var reloaded=new ChatSessionStore(root);
+        var loadedIdx=reloaded.loadOrInitIndex(base);
+        assertEquals(secondId,loadedIdx.activeId());
+        assertEquals(2,loadedIdx.sessions().size());
+        assertEquals("Mek核电站工程",loadedIdx.sessions().getFirst().title());
+        assertEquals("帮我造一个Mek核电站",reloaded.load(secondKey).messages().getFirst().text());
+        assertEquals("帮我用机械动力搭建一个洗矿产线",reloaded.load(base).messages().getFirst().text());
+
+        // Deleting second session removes its encrypted record without affecting default session
+        reloaded.deleteSessionData(base,secondId);
+        assertTrue(reloaded.load(secondKey).messages().isEmpty());
+        assertEquals(2,reloaded.load(base).messages().size());
+    }
 }

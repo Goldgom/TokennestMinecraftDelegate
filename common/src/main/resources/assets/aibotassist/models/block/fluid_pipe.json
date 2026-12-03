@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "aibotassist:block/fluid_pipe",
+    "side": "aibotassist:block/fluid_pipe",
+    "front": "aibotassist:block/fluid_pipe_out"
+  }
+}

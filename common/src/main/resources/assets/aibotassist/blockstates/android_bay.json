@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "aibotassist:block/android_bay"
+    }
+  }
+}

@@ -11,7 +11,8 @@ class ClientVisionTest {
         var tool=client.get(0).getAsJsonObject().getAsJsonObject("function");
         assertEquals("capture_view",tool.get("name").getAsString());
         assertFalse(tool.getAsJsonObject("parameters").get("additionalProperties").getAsBoolean());
-        var modded=ClientVision.tools(true);assertEquals(MinecraftAgent.tools().size()+2+ClientIntegrations.NAMES.size(),modded.size());
+        var modded=ClientVision.tools(true); // No server memory capability was advertised.
+        assertEquals(MinecraftAgent.tools().size()+2+ClientIntegrations.NAMES.size()-2,modded.size());
         var names=new HashSet<String>();for(var item:modded)assertTrue(names.add(item.getAsJsonObject().getAsJsonObject("function").get("name").getAsString()));
         assertTrue(names.containsAll(Set.of("capture_view","observe_world","execute_task","run_commands")));
     }

@@ -1,0 +1,35 @@
+{
+  "category": "aibotassist:guide_mode3_chips",
+  "x": 6,
+  "y": 0,
+  "icon": "aibotassist:cryo_condenser",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode3_chips.mode3_upgrade_tier4.name",
+  "description": "book.aibotassist.handbook.guide_mode3_chips.mode3_upgrade_tier4.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode3_chips.mode3_upgrade_tier4.p0.title",
+      "text": "book.aibotassist.handbook.guide_mode3_chips.mode3_upgrade_tier4.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode3_chips.mode3_upgrade_tier4.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode3_chips.mode3_upgrade_tier4.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode3_chips/mode3_swarm_drones"
+    },
+    {
+      "entry": "aibotassist:guide_mode3_chips/mode3_server_chips"
+    },
+    {
+      "entry": "aibotassist:guide_mode3_chips/mode3_exec_chips"
+    }
+  ]
+}

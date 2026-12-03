@@ -56,11 +56,59 @@ class AgentChatStateTest {
     }
     @Test void oldConfigurationKeepsHudDefaultsAndSavedPreferencesSurviveCopies() {
         var gson=new Gson();var old=gson.fromJson("{\"name\":\"AI\"}",ClientSettings.class);
-        assertEquals(4096,old.blockLimit);assertTrue(old.visualCalibration);assertTrue(old.hudEnabled);assertEquals(0.55,old.hudOpacity);old.validate();
+        assertEquals(0,old.blockLimit);assertTrue(old.visualCalibration);assertTrue(old.hudEnabled);assertEquals(0.55,old.hudOpacity);old.validate();
         old.hudEnabled=false;old.hudOpacity=0.25;old.blockLimit=0;old.visualCalibration=false;
         var restored=gson.fromJson(gson.toJson(old),ClientSettings.class);
         assertEquals(0,restored.blockLimit);assertFalse(restored.visualCalibration);assertFalse(restored.hudEnabled);assertEquals(0.25,restored.hudOpacity);restored.validate();
         restored.hudOpacity=Double.NaN;assertThrows(IllegalArgumentException.class,restored::validate);
         restored.hudOpacity=1.0;assertThrows(IllegalArgumentException.class,restored::validate);
+    }
+    @Test void inlineTurnTraceUpdatesInPlaceAndNeverLeaksIntoPromptHistory() {
+        var state=new AgentChatState();
+        state.append(Role.USER,"帮我建个房子");
+        state.beginTurn();
+        state.progress(new Progress(Phase.TOOL,"observe_world",1,1));
+        state.recordToolStep(1,"observe_world","","observed",14L);
+        state.progress(new Progress(Phase.TOOL,"build_structure",2,2));
+        state.recordToolStep(2,"build_structure","house 6×6×4","completed",128L);
+        state.append(Role.ASSISTANT,"已为你建好木屋。");
+        state.finish(Phase.COMPLETED);
+
+        assertEquals(3,state.messages().size());
+        assertEquals(Role.TRACE,state.messages().get(1).role());
+        var trace=AgentChatState.decodeTrace(state.messages().get(1).text());
+        assertNotNull(trace);
+        assertEquals(Phase.COMPLETED,trace.phase());
+        assertEquals(2,trace.modelTurns());
+        assertEquals(2,trace.toolCalls());
+        assertEquals(2,trace.steps().size());
+        assertEquals("build_structure",trace.steps().get(1).tool());
+        assertEquals("house 6×6×4",trace.steps().get(1).argHint());
+
+        String followup=state.promptWithHistory("再加一扇窗");
+        assertTrue(followup.contains("帮我建个房子"));
+        assertTrue(followup.contains("已为你建好木屋。"));
+        assertFalse(followup.contains("observe_world"));
+        assertFalse(followup.contains("activeTool"));
+    }
+    @Test void longMultiRoundSessionsHaveNo24RoundWallAndKeepValidRollingTrace() {
+        var state=new AgentChatState();
+        state.beginTurn();
+        for(int i=1;i<=100;i++){
+            int round=(i+1)/2;
+            state.progress(new Progress(Phase.TOOL,"inspect_machine",round,i));
+            state.recordToolStep(round,"inspect_machine","63,120,-"+i,"completed with detailed status ok",15L);
+        }
+        state.finish(Phase.COMPLETED);
+        String encoded=state.messages().getFirst().text();
+        assertTrue(encoded.length()<=5800);
+        var decoded=AgentChatState.decodeTrace(encoded);
+        assertNotNull(decoded);
+        assertEquals(50,decoded.modelTurns());
+        assertEquals(100,decoded.toolCalls());
+        assertEquals(50,decoded.steps().getLast().turn());
+        assertTrue(decoded.steps().size()<=32);
+        // Verify artificial 24-round wall constants/exceptions are gone
+        assertThrows(NoSuchFieldException.class,()->PiBridge.class.getDeclaredField("MAX_MODEL_ROUNDS"));
     }
 }

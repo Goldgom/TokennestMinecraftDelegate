@@ -51,14 +51,14 @@ class SpecialPlacementTest {
 
     @Test void generatedCellsAreIncludedInLimitsAndCollisions() {
         assertThrows(IllegalArgumentException.class, () -> SpecialPlacement.expand(List.of(
-            new Plan.Placement(0, 16, 0, "minecraft:oak_door"))));
+            new Plan.Placement(0, 128, 0, "minecraft:oak_door"))));
         assertThrows(IllegalArgumentException.class, () -> SpecialPlacement.expand(List.of(
-            new Plan.Placement(0, 0, -16, "minecraft:red_bed"))));
+            new Plan.Placement(0, 0, -128, "minecraft:red_bed"))));
         assertThrows(IllegalArgumentException.class, () -> SpecialPlacement.expand(List.of(p("oak_door"),
             new Plan.Placement(0, 1, 0, "minecraft:stone"))));
         assertThrows(IllegalArgumentException.class, () -> SpecialPlacement.expand(List.of(p("stone"), p("stone"))));
         assertThrows(IllegalArgumentException.class, () -> SpecialPlacement.expand(List.of(
-            new Plan.Placement(Integer.MIN_VALUE, 0, 0, "minecraft:stone"))));
+            new Plan.Placement(129, 0, 0, "minecraft:stone"))));
         List<Plan.Placement> input = new ArrayList<>();
         for (int x = -16; x <= 16 && input.size() < 129; x++)
             for (int z = -16; z <= 16 && input.size() < 129; z++) input.add(new Plan.Placement(x, 0, z, "minecraft:oak_door"));

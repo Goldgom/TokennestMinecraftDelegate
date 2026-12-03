@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/ascend_compute"
+    },
+    "facing=east": {
+      "model": "aibotassist:block/ascend_compute",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aibotassist:block/ascend_compute",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aibotassist:block/ascend_compute",
+      "y": 270
+    }
+  }
+}

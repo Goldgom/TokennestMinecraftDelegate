@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/item_exchange"
+    },
+    "facing=south": {
+      "model": "aibotassist:block/item_exchange",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "aibotassist:block/item_exchange",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "aibotassist:block/item_exchange",
+      "y": 270
+    }
+  }
+}

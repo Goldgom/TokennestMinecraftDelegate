@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "aibotassist:block/actuator_glass",
+    "glass": "aibotassist:block/actuator_glass",
+    "cap": "aibotassist:block/actuator_casing_top"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 16, 15],
+      "faces": {
+        "down":  {"uv": [1, 1, 15, 15], "texture": "#cap", "cullface": "down"},
+        "up":    {"uv": [1, 1, 15, 15], "texture": "#cap", "cullface": "up"},
+        "north": {"uv": [0, 0, 16, 16], "texture": "#glass"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#glass"},
+        "west":  {"uv": [0, 0, 16, 16], "texture": "#glass"},
+        "east":  {"uv": [0, 0, 16, 16], "texture": "#glass"}
+      }
+    }
+  ]
+}

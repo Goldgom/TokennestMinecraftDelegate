@@ -4,12 +4,12 @@ import java.util.*;
 
 /** Deterministic checks supplement (never trust) the model's judgment. */
 public final class CommandPolicy {
-    public static final int MAX_COMMANDS = 8, MAX_LENGTH = 256;
+    public static final int MAX_COMMANDS = 64, MAX_LENGTH = 4096;
     public static final Set<String> DENIED = Set.of(
         "kill", "gamemode", "defaultgamemode", "execute", "function", "schedule", "return",
         "op", "deop", "stop", "kick", "ban", "ban-ip", "pardon", "pardon-ip",
         "whitelist", "save-off", "save-all", "save-on", "reload", "datapack",
-        "debug", "jfr", "perf", "publish", "aibot", "damage", "data", "setblock", "fill", "clone", "place", "fillbiome");
+        "debug", "jfr", "perf", "publish", "aibot", "damage", "data", "fillbiome");
     // These can create resources or mutate blocks/entities outside the inventory-backed builder.
     public static final Set<String> CREATIVE_ONLY = Set.of(
         "give", "item", "loot", "setblock", "fill", "clone", "summon", "data",

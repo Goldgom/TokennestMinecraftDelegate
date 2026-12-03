@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/energy_input"
+    },
+    "facing=east": {
+      "model": "aibotassist:block/energy_input",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aibotassist:block/energy_input",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aibotassist:block/energy_input",
+      "y": 270
+    }
+  }
+}

@@ -22,6 +22,6 @@ class BatchCommandsTest {
         assertThrows(Exception.class,()->Plan.parse("{\"reply\":\"x\",\"blocks\":[{\"x\":1,\"y\":0,\"z\":3,\"block\":\"minecraft:stone\"}],\"removals\":[{\"x\":1,\"y\":0,\"z\":3}]}"));
     }
     @Test void rejectsOutOfRangeRemoval() {
-        assertThrows(Exception.class,()->Plan.parse("{\"reply\":\"x\",\"blocks\":[],\"removals\":[{\"x\":17,\"y\":0,\"z\":3}]}"));
+        assertThrows(Exception.class,()->Plan.parse("{\"reply\":\"x\",\"blocks\":[],\"removals\":[{\"x\":129,\"y\":0,\"z\":3}]}"));
     }
 }

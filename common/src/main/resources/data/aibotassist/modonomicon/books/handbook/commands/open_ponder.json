@@ -1,0 +1,13 @@
+{
+  "command": "/aibot ui ponder",
+  "permission_level": 0,
+  "max_uses": -1,
+  "suppress_output": true,
+  "success_message": "book.aibotassist.handbook.cmd.open_ponder.ok",
+  "allowed_entries": [
+    "aibotassist:guide_mode2/mode2_roadmap",
+    "aibotassist:guide_mode3_hw/mode3_roadmap",
+    "aibotassist:guide_mode4_cluster/mode4_roadmap",
+    "aibotassist:mod_intro/recipes_ponder_tree"
+  ]
+}

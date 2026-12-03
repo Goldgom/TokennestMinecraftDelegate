@@ -1,18 +1,194 @@
 plugins { id 'com.github.johnrengelman.shadow' }
 architectury { platformSetupLoomIde(); neoForge() }
+sourceSets.test.java.srcDir(rootProject.file('common/src/clientTest/java'))
 configurations {
     common
     shadowCommon
+    debugMods {
+        canBeResolved = true
+        canBeConsumed = false
+        transitive = false
+    }
+    testCompileClasspath.extendsFrom common
+    testCompileOnly.extendsFrom compileOnly
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
     developmentNeoForge.extendsFrom common
 }
+repositories {
+    maven { url 'https://maven.createmod.net'; content { includeGroup 'net.createmod.ponder' } }
+    maven {
+        url 'https://maven.theillusivec4.top/'
+        content { includeGroup 'top.theillusivec4.curios' }
+    }
+    exclusiveContent {
+        forRepository { maven { url 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    exclusiveContent {
+        forRepository { maven { url 'https://dl.cloudsmith.io/public/klikli-dev/mods/maven/' } }
+        filter { includeGroup 'com.klikli_dev' }
+    }
+}
 dependencies {
+    // Optional 1.21.1 NeoForge integrations, compiled against their Mojang-mapped distributions.
+    compileOnly('maven.modrinth:mekanism:nWsUKZBo') { transitive = false }
+    compileOnly('maven.modrinth:ae2:SSa4JmFc') { transitive = false }
+    compileOnly('maven.modrinth:create:tS7ygzAE') { transitive = false }
+    compileOnly('net.createmod.ponder:Ponder-NeoForge-1.21.1:1.0.46') { transitive = false }
+    modCompileOnly('top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1') { transitive = false }
     neoForge 'net.neoforged:neoforge:21.1.172'
     modImplementation 'dev.architectury:architectury-neoforge:13.0.8'
     include 'dev.architectury:architectury-neoforge:13.0.8'
+    modImplementation('com.klikli_dev:modonomicon-1.21.1-neoforge:1.122.0') { transitive = false }
+    include('com.klikli_dev:modonomicon-1.21.1-neoforge:1.122.0') { transitive = false }
+    forgeRuntimeLibrary 'org.commonmark:commonmark:0.22.0'
+    forgeRuntimeLibrary 'org.commonmark:commonmark-ext-gfm-strikethrough:0.22.0'
+    forgeRuntimeLibrary 'org.commonmark:commonmark-ext-ins:0.22.0'
+    include 'org.commonmark:commonmark:0.22.0'
+    include 'org.commonmark:commonmark-ext-gfm-strikethrough:0.22.0'
+    include 'org.commonmark:commonmark-ext-ins:0.22.0'
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowCommon(project(path: ':common', configuration: 'transformProductionNeoForge')) { transitive = false }
+
+    // Common 1.21.1 tech/utility mods for interactive :neoforge:runClient debugging (disable via -PwithDebugMods=false)
+    // Note: Jade is intentionally omitted on Architectury Loom NeoForge due to its hard @Shadow on synthetic Font$StringRenderOutput.this$0.
+    debugMods 'maven.modrinth:create:tS7ygzAE'               // Create 6.0.6 (includes Ponder, Flywheel, Registrate)
+    debugMods 'maven.modrinth:mekanism:nWsUKZBo'             // Mekanism 10.7.14.79 (FE cables, mechanical fluid pipes, machines)
+    debugMods 'maven.modrinth:mekanism-generators:3kY9ZgLx'  // Mekanism: Generators 10.7.14.79 (solar/wind/heat FE generators)
+    debugMods 'maven.modrinth:jei:zRGLFYRx'                  // Just Enough Items (JEI) 19.21.2.313
+    def jemmLocalJar = file('debug-libs/JustEnoughMekanismMultiblocks-1.21.1-7.7.jar')
+    debugMods(jemmLocalJar.isFile() ? files(jemmLocalJar) : 'maven.modrinth:just-enough-mekanism-multiblocks:g0Exmy3H') // Just Enough Mekanism Multiblocks 7.7 (JEI multiblock viewer)
+    debugMods 'top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1' // Curios API 9.5.1 (wireless_terminal slot)
+    debugMods 'maven.modrinth:xaeros-minimap:irjR7dHk'       // Xaero's Minimap 26.6.0
+    debugMods 'maven.modrinth:xaeros-world-map:SnQ4SoDe'     // Xaero's World Map 1.47.0
+}
+
+loom {
+    runs {
+        named('client') {
+            vmArg '-Xmx4G'
+        }
+    }
+}
+
+def withDebugMods = providers.gradleProperty('withDebugMods').map { it.toBoolean() }.orElse(true)
+tasks.register('syncDebugMods') {
+    inputs.property('enabled', withDebugMods)
+    inputs.files(configurations.debugMods)
+    doLast {
+        def modsDir = file('run/mods')
+        modsDir.mkdirs()
+        def markerFile = new File(modsDir, '.managed-debug-mods.txt')
+        if (markerFile.isFile()) {
+            markerFile.readLines('UTF-8').findAll { it && !it.isBlank() }.each { oldName ->
+                def oldJar = new File(modsDir, oldName.trim())
+                if (oldJar.isFile()) oldJar.delete()
+            }
+        }
+        if (withDebugMods.get()) {
+            def resolvedFiles = configurations.debugMods.files
+            copy {
+                from resolvedFiles
+                into modsDir
+            }
+            markerFile.setText(resolvedFiles.collect { it.name }.sort().join('\n') + '\n', 'UTF-8')
+            logger.lifecycle("Synced ${resolvedFiles.size()} debug mods into ${modsDir}: ${resolvedFiles.collect { it.name }.sort().join(', ')}")
+        } else if (markerFile.isFile()) {
+            markerFile.delete()
+            logger.lifecycle("Cleared managed debug mods from ${modsDir} (-PwithDebugMods=false)")
+        }
+    }
+}
+tasks.named('runClient') { dependsOn 'syncDebugMods' }
+
+loom.runs.create('coolingTest') {
+    server()
+    runDir 'build/cooling-integration'
+    vmArgs '-Dneoforge.gameTestServer=true', '-Dneoforge.enableGameTest=true', '-Dneoforge.enabledGameTestNamespaces=aibotassist_cooling_test'
+}
+tasks.register('coolingTestMod', Jar) {
+    dependsOn testClasses
+    archiveFileName = 'aibotassist-cooling-tests.jar'
+    destinationDirectory = layout.buildDirectory.dir('cooling-integration/mods')
+    from sourceSets.test.output
+}
+tasks.named('runCoolingTest') { dependsOn 'coolingTestMod' }
+loom.runs.create('guideClient') {
+    client()
+    runDir 'build/guide-client'
+    programArgs '--quickPlaySingleplayer', 'GuideSmoke'
+    vmArg(project.hasProperty('rackScreenSmoke') ? '-Daibotassist.rackScreenSmoke=true' : project.hasProperty('droneSmoke') ? '-Daibotassist.droneSmoke=true' : project.hasProperty('equipmentSmoke') ? '-Daibotassist.equipmentSmoke=true' : '-Daibotassist.guideSmoke=true')
+}
+loom.runs.create('mapClient') {
+    client()
+    runDir 'build/map-client'
+    programArgs '--quickPlaySingleplayer', 'GuideSmoke'
+    vmArg '-Daibotassist.mapSmoke=true'
+}
+loom.runs.create('deviceClient') {
+    client()
+    runDir 'build/device-client'
+    programArgs '--quickPlaySingleplayer', 'GuideSmoke'
+    vmArg '-Daibotassist.deviceSmoke=true'
+}
+loom.runs.create('profileClient') {
+    client()
+    runDir 'build/profile-client'
+    programArgs '--quickPlaySingleplayer', 'GuideSmoke', '--username', 'ProfileProbe', '--uuid', '9ddf5ec4-32b8-4e76-abec-b53e1af22685'
+    vmArg '-Daibotassist.hardwareSmoke=true'
+    if (project.hasProperty('profileRestart')) vmArg '-Daibotassist.profileRestart=true'
+}
+loom.runs.create('handbookClient') {
+    client()
+    runDir 'build/handbook-client'
+    programArgs '--quickPlaySingleplayer', 'GuideSmoke'
+    vmArg '-Daibotassist.handbookSmoke=true'
+}
+tasks.register('handbookTestMod', Jar) {
+    dependsOn testClasses
+    archiveFileName = 'aibotassist-handbook-test.jar'
+    destinationDirectory = layout.buildDirectory.dir('handbook-client/mods')
+    from(sourceSets.test.output) {
+        include 'META-INF/**'
+        include 'top/goldgom/aibotassist/coolingtest/HandbookClientSmoke*.class'
+    }
+}
+tasks.named('runHandbookClient') {
+    dependsOn 'handbookTestMod'
+    doFirst {
+        def run = layout.buildDirectory.dir('handbook-client').get().asFile
+        def oldJar = new File(run, 'mods/aibotassist-cooling-tests.jar')
+        if (oldJar.isFile()) oldJar.delete()
+        def save = new File(run, 'saves/GuideSmoke')
+        if (!new File(save, 'level.dat').isFile()) {
+            def fixture = layout.buildDirectory.dir('cooling-integration/world').get().asFile
+            if (!new File(fixture, 'level.dat').isFile()) throw new GradleException('Run :neoforge:runCoolingTest to generate the GuideSmoke world.')
+            copy { from fixture; into save; exclude 'session.lock' }
+        }
+        def options = new File(run, 'options.txt')
+        if (!options.exists()) options.text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nlang:zh_cn\n'
+    }
+}
+configure([tasks.named('runGuideClient').get(),tasks.named('runMapClient').get(),tasks.named('runDeviceClient').get(),tasks.named('runProfileClient').get()]) {
+    dependsOn 'coolingTestMod'
+    doFirst {
+        def directories = [runGuideClient:'guide-client', runMapClient:'map-client', runDeviceClient:'device-client', runProfileClient:'profile-client']
+        def run = layout.buildDirectory.dir(directories[name]).get().asFile
+        def save = new File(run, 'saves/GuideSmoke')
+        if (!new File(save, 'level.dat').isFile()) {
+            def fixture = layout.buildDirectory.dir('cooling-integration/world').get().asFile
+            if (!new File(fixture, 'level.dat').isFile()) throw new GradleException('Run :neoforge:runCoolingTest to generate the GuideSmoke world.')
+            copy { from fixture; into save; exclude 'session.lock' }
+        }
+        def options = new File(run, 'options.txt')
+        if (!options.exists()) options.text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nlang:zh_cn\n'
+        copy { from tasks.named('coolingTestMod').get().archiveFile; into new File(run, 'mods') }
+    }
+}
+tasks.named('processResources') {
+    inputs.property 'modVersion', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand modVersion: project.version }
 }
 shadowJar { configurations = [project.configurations.shadowCommon]; archiveClassifier = 'dev-shadow' }
-remapJar { inputFile.set shadowJar.archiveFile; dependsOn shadowJar; archiveBaseName = 'aibotassist-neoforge' }
+remapJar { inputFile.set shadowJar.archiveFile; dependsOn shadowJar; archiveBaseName = 'tokennestminecraftdelegate-neoforge' }

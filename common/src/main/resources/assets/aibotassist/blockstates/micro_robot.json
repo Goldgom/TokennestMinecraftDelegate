@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/micro_robot"
+    },
+    "facing=east": {
+      "model": "aibotassist:block/micro_robot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aibotassist:block/micro_robot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aibotassist:block/micro_robot",
+      "y": 270
+    }
+  }
+}

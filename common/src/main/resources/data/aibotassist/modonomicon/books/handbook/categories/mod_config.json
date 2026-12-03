@@ -1,0 +1,9 @@
+{
+  "name": "book.aibotassist.handbook.mod_config.name",
+  "description": "book.aibotassist.handbook.mod_config.desc",
+  "icon": "aibotassist:power_management",
+  "sort_number": 1,
+  "display_mode": "node",
+  "background": "aibotassist:textures/gui/handbook/bg_cyber.png",
+  "entry_textures": "modonomicon:textures/gui/entry_textures.png"
+}

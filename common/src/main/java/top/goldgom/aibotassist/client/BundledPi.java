@@ -18,17 +18,17 @@ public final class BundledPi {
     public static synchronized Path executable()throws Exception {
         String key=platform(System.getProperty("os.name"),System.getProperty("os.arch"));
         JsonObject manifest;
-        try(var stream=BundledPi.class.getResourceAsStream("/aibotassist/pi/manifest.json")){
+        try(var stream=BundledPi.class.getResourceAsStream("/tokennestminecraftdelegate/pi/manifest.json")){
             if(stream==null)throw new IllegalStateException("构建包缺少内嵌Pi运行时，请使用完整发行包");
             manifest=JsonParser.parseString(new String(stream.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
         }
         JsonObject files=manifest.getAsJsonObject("files");if(!files.has(key))throw new IllegalStateException("当前系统未包含内嵌Pi："+key);
         JsonObject file=files.getAsJsonObject(key);String name=file.get("name").getAsString(),expected=file.get("sha256").getAsString();
-        if(!name.matches("aibotassist-pi-[a-z0-9-]+(?:\\.exe)?")||!expected.matches("[a-f0-9]{64}"))throw new IllegalStateException("内嵌清单无效");
-        Path dir=Platform.getConfigFolder().resolve("aibotassist/runtime").resolve(expected.substring(0,16));Files.createDirectories(dir);Path target=dir.resolve(name);
+        if(!name.matches("tokennestminecraftdelegate-pi-[a-z0-9-]+(?:\\.exe)?")||!expected.matches("[a-f0-9]{64}"))throw new IllegalStateException("内嵌清单无效");
+        Path dir=Platform.getConfigFolder().resolve("tokennestminecraftdelegate/runtime").resolve(expected.substring(0,16));Files.createDirectories(dir);Path target=dir.resolve(name);
         if(Files.isRegularFile(target)&&!Files.isSymbolicLink(target)&&hash(Files.readAllBytes(target)).equals(expected))return target.toAbsolutePath();
         byte[] bytes;
-        try(var resource=BundledPi.class.getResourceAsStream("/aibotassist/pi/"+name)){if(resource==null)throw new IllegalStateException("缺少内嵌程序");bytes=resource.readAllBytes();}
+        try(var resource=BundledPi.class.getResourceAsStream("/tokennestminecraftdelegate/pi/"+name)){if(resource==null)throw new IllegalStateException("缺少内嵌程序");bytes=resource.readAllBytes();}
         if(!hash(bytes).equals(expected))throw new IllegalStateException("内嵌Pi校验失败");
         Path temp=Files.createTempFile(dir,"extract-",".tmp");
         try{Files.write(temp,bytes);if(!temp.toFile().setExecutable(true,true)&&!key.startsWith("windows"))throw new IllegalStateException("无法设置Pi执行权限");

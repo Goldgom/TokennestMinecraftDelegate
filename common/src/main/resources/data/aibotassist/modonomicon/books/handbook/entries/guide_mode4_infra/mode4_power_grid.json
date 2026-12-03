@@ -1,0 +1,29 @@
+{
+  "category": "aibotassist:guide_mode4_infra",
+  "x": 2,
+  "y": -1,
+  "icon": "aibotassist:thermal_generator",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.guide_mode4_infra.mode4_power_grid.name",
+  "description": "book.aibotassist.handbook.guide_mode4_infra.mode4_power_grid.desc",
+  "pages": [
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aibotassist:thermal_generator",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_power_grid.p0.text",
+      "recipe_id_2": "aibotassist:energy_pipe"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.guide_mode4_infra.mode4_power_grid.p1.title",
+      "text": "book.aibotassist.handbook.guide_mode4_infra.mode4_power_grid.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:guide_mode4_infra/mode4_execution_unit"
+    }
+  ]
+}

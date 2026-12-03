@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "aibotassist:block/execution_unit_front",
+    "front": "aibotassist:block/execution_unit_front",
+    "deck": "aibotassist:block/execution_unit_deck",
+    "side": "aibotassist:block/actuator_casing_side",
+    "top": "aibotassist:block/actuator_casing_top",
+    "back": "aibotassist:block/actuator_casing_side"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 8, 16],
+      "faces": {
+        "down":  {"uv": [0, 0, 16, 16], "texture": "#top", "cullface": "down"},
+        "up":    {"uv": [0, 0, 16, 16], "texture": "#deck"},
+        "north": {"uv": [0, 8, 16, 16], "texture": "#front"},
+        "south": {"uv": [0, 8, 16, 16], "texture": "#back", "cullface": "south"},
+        "west":  {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "west"},
+        "east":  {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "east"}
+      }
+    },
+    {
+      "from": [0, 8, 3],
+      "to": [16, 16, 16],
+      "faces": {
+        "up":    {"uv": [0, 3, 16, 16], "texture": "#top", "cullface": "up"},
+        "north": {"uv": [0, 0, 16, 10], "texture": "#front"},
+        "south": {"uv": [0, 0, 16, 8],  "texture": "#back", "cullface": "south"},
+        "west":  {"uv": [3, 0, 16, 8],  "texture": "#side", "cullface": "west"},
+        "east":  {"uv": [0, 0, 13, 8],  "texture": "#side", "cullface": "east"}
+      }
+    },
+    {
+      "from": [0, 14, 1],
+      "to": [16, 16, 3],
+      "faces": {
+        "down":  {"uv": [0, 1, 16, 3], "texture": "#top"},
+        "up":    {"uv": [0, 1, 16, 3], "texture": "#top"},
+        "north": {"uv": [0, 0, 16, 2], "texture": "#top"},
+        "west":  {"uv": [1, 0, 3, 2],  "texture": "#side"},
+        "east":  {"uv": [13, 0, 15, 2],"texture": "#side"}
+      }
+    }
+  ]
+}

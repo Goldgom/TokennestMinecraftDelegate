@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "IPI",
+    " R "
+  ],
+  "key": {
+    "G": {"item": "minecraft:gold_ingot"},
+    "I": {"item": "minecraft:iron_ingot"},
+    "P": {"item": "minecraft:piston"},
+    "R": {"item": "minecraft:redstone"}
+  },
+  "result": {"id": "aibotassist:servo_actuator", "count": 1}
+}

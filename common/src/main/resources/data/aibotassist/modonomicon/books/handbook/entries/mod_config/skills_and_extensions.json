@@ -1,0 +1,29 @@
+{
+  "category": "aibotassist:mod_config",
+  "x": 2,
+  "y": 1,
+  "icon": "minecraft:enchanted_book",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_config.skills_and_extensions.name",
+  "description": "book.aibotassist.handbook.mod_config.skills_and_extensions.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.skills_and_extensions.p0.title",
+      "text": "book.aibotassist.handbook.mod_config.skills_and_extensions.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_config.skills_and_extensions.p1.title",
+      "text": "book.aibotassist.handbook.mod_config.skills_and_extensions.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:mod_config/connect_providers"
+    }
+  ]
+}

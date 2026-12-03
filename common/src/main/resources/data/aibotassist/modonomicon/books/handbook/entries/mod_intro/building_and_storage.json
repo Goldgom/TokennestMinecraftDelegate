@@ -1,0 +1,29 @@
+{
+  "category": "aibotassist:mod_intro",
+  "x": 2,
+  "y": 1,
+  "icon": "minecraft:golden_pickaxe",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_intro.building_and_storage.name",
+  "description": "book.aibotassist.handbook.mod_intro.building_and_storage.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_intro.building_and_storage.p0.title",
+      "text": "book.aibotassist.handbook.mod_intro.building_and_storage.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_intro.building_and_storage.p1.title",
+      "text": "book.aibotassist.handbook.mod_intro.building_and_storage.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:mod_intro/welcome"
+    }
+  ]
+}

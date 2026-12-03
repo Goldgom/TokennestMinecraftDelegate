@@ -30,9 +30,12 @@ public final class SpecialPlacement {
         BlockState s = BuiltInRegistries.BLOCK.get(id).defaultBlockState();
         if (p.properties() == null) throw invalid("Null properties");
         for (var e : p.properties().entrySet()) {
-            if (e.getKey() == null || e.getValue() == null) throw invalid("Null property");
+            if (e.getKey() == null || e.getValue() == null) throw invalid("Null property on " + p.block());
             Property<?> property = s.getBlock().getStateDefinition().getProperty(e.getKey());
-            if (property == null) throw invalid("Unknown property: " + e.getKey());
+            if (property == null) {
+                var validProps = s.getBlock().getStateDefinition().getProperties().stream().map(Property::getName).toList();
+                throw invalid("方块 " + p.block() + " 不存在属性 '" + e.getKey() + "'；合法属性为：" + validProps);
+            }
             s = withValue(s, property, e.getValue());
         }
         if (s.getBlock() instanceof LiquidBlock && s.getValue(LiquidBlock.LEVEL) != 0)
@@ -41,13 +44,60 @@ public final class SpecialPlacement {
     }
 
     private static <T extends Comparable<T>> BlockState withValue(BlockState s, Property<T> p, String value) {
-        return s.setValue(p, p.getValue(value).orElseThrow(() -> invalid("Invalid property value: " + p.getName())));
+        return s.setValue(p, p.getValue(value).orElseThrow(() -> {
+            var allowed = p.getPossibleValues().stream().map(p::getName).toList();
+            return invalid("方块 " + BuiltInRegistries.BLOCK.getKey(s.getBlock()) + " 的属性 '" + p.getName() + "=" + value + "' 无效；可选值为：" + allowed);
+        }));
     }
 
     public static boolean isUpperOrHead(Plan.Placement p) { return isUpperOrHead(state(p)); }
     private static boolean isUpperOrHead(BlockState s) {
         return s.getBlock() instanceof DoorBlock && s.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER
             || s.getBlock() instanceof BedBlock && s.getValue(BedBlock.PART) == BedPart.HEAD;
+    }
+
+    /**
+     * Returns 0 for self-supporting structural blocks (floors, walls, ceilings, lamps, pistons, etc.)
+     * and 1 for blocks that require an existing floor, wall, or ceiling support face (torches, wall torches,
+     * repeaters, comparators, redstone wire, levers, buttons, signs, lanterns, ladders, rails, doors, beds, etc.).
+     */
+    public static int supportTier(Plan.Placement p) {
+        return supportTier(state(p));
+    }
+
+    public static int supportTier(BlockState s) {
+        Block b = s.getBlock();
+        if (b instanceof DiodeBlock
+                || b instanceof RedStoneWireBlock
+                || b instanceof BaseTorchBlock
+                || b instanceof FaceAttachedHorizontalDirectionalBlock
+                || b instanceof SignBlock
+                || b instanceof LanternBlock
+                || b instanceof LadderBlock
+                || b instanceof TripWireHookBlock
+                || b instanceof BaseRailBlock
+                || b instanceof DoorBlock
+                || b instanceof BedBlock
+                || b instanceof BannerBlock
+                || b instanceof BasePressurePlateBlock
+                || b instanceof CarpetBlock
+                || b instanceof BellBlock
+                || b instanceof BushBlock
+                || b instanceof SugarCaneBlock
+                || b instanceof CactusBlock
+                || b instanceof FallingBlock
+                || b instanceof ScaffoldingBlock
+                || b instanceof PointedDripstoneBlock
+                || b instanceof AmethystClusterBlock
+                || b instanceof MultifaceBlock
+                || b instanceof VineBlock
+                || b instanceof CocoaBlock
+                || b instanceof CakeBlock
+                || b instanceof CandleBlock
+                || b instanceof FlowerPotBlock) {
+            return 1;
+        }
+        return 0;
     }
 
     /** Every generated cell participates in collision, radius and total-count validation. */
@@ -159,6 +209,7 @@ public final class SpecialPlacement {
             derived.addAll(Set.of("north","south","east","west"));
         // Runtime electrical/activity states are not placement errors unless explicitly constrained.
         // Keep structural settings (facing, delay, orientation, mode, half, etc.) strict.
+        if (!expected.properties().containsKey("formed")) derived.add("formed");
         if(BuiltInRegistries.BLOCK.getKey(desired.getBlock()).getNamespace().equals("minecraft"))
             for(String dynamic:Set.of("power","powered","lit","triggered","crafting","enabled","locked"))
                 if(!expected.properties().containsKey(dynamic))derived.add(dynamic);

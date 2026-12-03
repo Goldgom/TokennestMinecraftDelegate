@@ -1,0 +1,29 @@
+{
+  "category": "aibotassist:mod_intro",
+  "x": 4,
+  "y": -2,
+  "icon": "aibotassist:vision_sensor",
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "name": "book.aibotassist.handbook.mod_intro.vision_and_fakeplayer.name",
+  "description": "book.aibotassist.handbook.mod_intro.vision_and_fakeplayer.desc",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_intro.vision_and_fakeplayer.p0.title",
+      "text": "book.aibotassist.handbook.mod_intro.vision_and_fakeplayer.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "show_title_separator": true,
+      "title": "book.aibotassist.handbook.mod_intro.vision_and_fakeplayer.p1.title",
+      "text": "book.aibotassist.handbook.mod_intro.vision_and_fakeplayer.p1.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "aibotassist:mod_intro/chat_and_ime"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "aibotassist:block/servo_actuator"},
+    "facing=east":  {"model": "aibotassist:block/servo_actuator", "y": 90},
+    "facing=south": {"model": "aibotassist:block/servo_actuator", "y": 180},
+    "facing=west":  {"model": "aibotassist:block/servo_actuator", "y": 270}
+  }
+}

@@ -1,10 +1,17 @@
 .gradle/
 **/build/
 **/run/
+**/debug-libs/
 .dev/
 .idea/
 .vscode/
 *.iml
+*.log
+**/logs/
+/common/bin/
+/fabric/bin/
+/neoforge/bin/
+/nul
 **/aibotassist-private*
 **/aibotassist-server-api.json
 

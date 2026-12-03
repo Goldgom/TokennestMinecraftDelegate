@@ -16,5 +16,9 @@ class BuildAnchorTest {
         assertThrows(IllegalArgumentException.class,()->anchor.reuse("task","nether",0,0));
         assertThrows(IllegalArgumentException.class,()->anchor.reuse("task","overworld",1,0));
         assertThrows(IllegalArgumentException.class,()->anchor.reuse("task","overworld",0,1001));
+        var renewed=anchor.reuse("task","overworld",0,900).renew(7_200_000L);
+        assertEquals(BlockPos.ZERO,renewed.origin());
+        assertEquals(7_200_000L,renewed.expires());
+        assertDoesNotThrow(()->renewed.reuse("task","overworld",0,5_000_000L));
     }
 }

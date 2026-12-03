@@ -9,11 +9,11 @@ class CommandPolicyTest {
             assertThrows(IllegalArgumentException.class, () -> CommandPolicy.normalize(s));
     }
     @Test void deniesIndirectAndAdministrativeExecution() {
-        for (String s : new String[]{"execute run kill @a", "function test:kill", "schedule function test:a 1t", "return run kill @a", "op player", "stop", "fill ~ ~ ~ ~1 ~1 ~1 air", "minecraft:setblock ~ ~ ~ air", "clone ~ ~ ~ ~1 ~1 ~1 ~ ~ ~", "other:alias", "aibot confirm", "data merge block ~ ~ ~ {}", "setblock ~ ~ ~ command_block", "summon command_block_minecart", "give @s stone{a:1}", "say hi\nkill @a"})
+        for (String s : new String[]{"execute run kill @a", "function test:kill", "schedule function test:a 1t", "return run kill @a", "op player", "stop", "other:alias", "aibot confirm", "data merge block ~ ~ ~ {}", "setblock ~ ~ ~ command_block", "summon command_block_minecart", "give @s stone{a:1}", "say hi\nkill @a"})
             assertThrows(IllegalArgumentException.class, () -> CommandPolicy.normalize(s), s);
     }
     @Test void acceptsOrdinaryCommands() {
-        for (String s : new String[]{"time query daytime", "weather clear", "tp @s ~ ~1 ~", "say hello", "minecraft:give @s minecraft:stone 1"})
+        for (String s : new String[]{"time query daytime", "weather clear", "tp @s ~ ~1 ~", "say hello", "minecraft:give @s minecraft:stone 1", "fill ~ ~ ~ ~32 ~32 ~32 stone", "minecraft:setblock ~ ~ ~ air", "clone ~ ~ ~ ~1 ~1 ~1 ~ ~ ~"})
             assertDoesNotThrow(() -> CommandPolicy.normalize(s));
     }
     @Test void survivalCannotBypassInventory() {
@@ -33,8 +33,8 @@ class CommandPolicyTest {
         assertDoesNotThrow(() -> Plan.parse("{\"reply\":\"x\",\"blocks\":[{\"x\":1,\"y\":1,\"z\":1,\"block\":\"minecraft:stone\"}],\"commands\":[\"time query daytime\"]}"));
     }
     @Test void limitsCommandCountAndLength() {
-        assertThrows(Exception.class, () -> CommandPolicy.normalize("say " + "x".repeat(256)));
-        String commands = String.join(",", java.util.Collections.nCopies(9, "\"time query daytime\""));
+        assertThrows(Exception.class, () -> CommandPolicy.normalize("say " + "x".repeat(4097)));
+        String commands = String.join(",", java.util.Collections.nCopies(65, "\"time query daytime\""));
         assertThrows(Exception.class, () -> Plan.parse("{\"reply\":\"x\",\"blocks\":[],\"commands\":[" + commands + "]}"));
     }
 }

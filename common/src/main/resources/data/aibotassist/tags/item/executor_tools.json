@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:shears",
+    "minecraft:mace",
+    "minecraft:trident",
+    "minecraft:brush",
+    "minecraft:flint_and_steel",
+    { "id": "create:wrench", "required": false },
+    { "id": "mekanism:configurator", "required": false }
+  ]
+}

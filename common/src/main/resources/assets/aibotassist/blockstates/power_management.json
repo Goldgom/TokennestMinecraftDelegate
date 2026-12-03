@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aibotassist:block/power_management"
+    },
+    "facing=east": {
+      "model": "aibotassist:block/power_management",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aibotassist:block/power_management",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aibotassist:block/power_management",
+      "y": 270
+    }
+  }
+}

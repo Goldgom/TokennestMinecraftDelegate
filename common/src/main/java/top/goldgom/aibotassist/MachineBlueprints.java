@@ -36,6 +36,34 @@ public final class MachineBlueprints {
         for(int i=0;i<turns;i++){int old=x;x=-z;z=old;}b.add(new Plan.Placement(x,y,z,"minecraft:"+id,props,""));
     }
     public static JsonObject describe(ServerPlayer player,JsonObject a){
+        if(a.get("kind").getAsString().equals("ai_workstation")) {
+            var front=net.minecraft.core.Direction.byName(a.has("facing") ? a.get("facing").getAsString() : "north");
+            if (front==null || !front.getAxis().isHorizontal()) throw new IllegalArgumentException("invalid_facing");
+            var target=new net.minecraft.core.BlockPos(ResourceTools.integer(a,"x",0,-Plan.RADIUS+4,Plan.RADIUS-4),
+                ResourceTools.integer(a,"y",0,-Plan.RADIUS+4,Plan.RADIUS-4),ResourceTools.integer(a,"z",4,-Plan.RADIUS+4,Plan.RADIUS-4));
+            var plan=WorkstationAssembly.plan(front,target);
+            var result=AdvancedTools.ok();result.addProperty("executed",false);result.add("plan",new Gson().toJsonTree(plan));
+            result.add("materials",new Gson().toJsonTree(plan.materials()));
+            result.addProperty("terminal_offset",target.toShortString());
+            result.addProperty("power_input_offset",StationEntity.powerPos(target,front).toShortString());
+            result.addProperty("coolant_port_offset",StationEntity.coolantPos(target,front).toShortString());
+            result.addProperty("instructions","所有偏移相对 observe_world 的固定原点。Ⅰ级星穹棱镜算力塔为 5×4×4 异形多方块结构（45 格）；物理世界操作请另用 machine_blueprint(kind=ai_execution_unit) 搭建 AI 执行单元并通过 data_link 数据线或 wireless_controller 无线连接。");
+            return result;
+        }
+        if(a.get("kind").getAsString().equals("ai_execution_unit")) {
+            var front=net.minecraft.core.Direction.byName(a.has("facing") ? a.get("facing").getAsString() : "north");
+            if (front==null || !front.getAxis().isHorizontal()) throw new IllegalArgumentException("invalid_facing");
+            var target=new net.minecraft.core.BlockPos(ResourceTools.integer(a,"x",6,-Plan.RADIUS+4,Plan.RADIUS-4),
+                ResourceTools.integer(a,"y",0,-Plan.RADIUS+4,Plan.RADIUS-4),ResourceTools.integer(a,"z",4,-Plan.RADIUS+4,Plan.RADIUS-4));
+            var plan=WorkstationAssembly.executorPlan(front,target);
+            var result=AdvancedTools.ok();result.addProperty("executed",false);result.add("plan",new Gson().toJsonTree(plan));
+            result.add("materials",new Gson().toJsonTree(plan.materials()));
+            result.addProperty("controller_offset",target.toShortString());
+            result.addProperty("power_input_offset",StationEntity.executorPowerPos(target,front).toShortString());
+            result.addProperty("item_exchange_offset",StationEntity.executorExchangePos(target,front).toShortString());
+            result.addProperty("instructions","所有偏移相对 observe_world 的固定原点。苍穹天车 AI 执行单元为 5×4×4 异形多方块结构（47 格），集成双机械臂、4 座无人机机库、仿生假人部署舱与双雷达塔。向电源端口供能，通过 data_interface+data_link 或顶部 wireless_controller 连接算力服务器。");
+            return result;
+        }
         if(a.get("kind").getAsString().equals("auto_crafter"))return crafter(player,a);
         String kind=a.get("kind").getAsString();Plan plan=create(kind,a.has("facing")?a.get("facing").getAsString():"south");JsonObject o=AdvancedTools.ok();o.add("plan",new Gson().toJsonTree(plan));o.addProperty("executed",false);
         o.addProperty("instructions",kind.equals("auto_smelter")?"最高箱放原料，侧箱放熔炉燃料，下箱收输出。先query_recipes验证smelting配方。空机器不会生产，勿把建造完成等同生产验证。":"8刻中继器环默认关闭；用短脉冲启动，长输入会锁成常亮。必须隔tick读取信号确认振荡，拆一段红石可停止。");
