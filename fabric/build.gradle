@@ -76,6 +76,8 @@ tasks.named('runMapClient') {
     }
 }
 tasks.named('runStationTest') { dependsOn 'stationTestMod' }
+// Loader-managed GameTests run through runStationTest.
+tasks.named('test') { enabled = false }
 tasks.named('processResources') {
     inputs.property 'modVersion', project.version
     filesMatching('fabric.mod.json') { expand modVersion: project.version }

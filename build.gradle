@@ -19,7 +19,6 @@ allprojects {
     }
     java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
-    tasks.withType(Test).configureEach { useJUnitPlatform() }
 }
 subprojects {
     apply plugin: 'dev.architectury.loom'
@@ -27,7 +26,5 @@ subprojects {
     dependencies {
         minecraft 'com.mojang:minecraft:1.21.1'
         mappings loom.officialMojangMappings()
-        testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
-        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
 }

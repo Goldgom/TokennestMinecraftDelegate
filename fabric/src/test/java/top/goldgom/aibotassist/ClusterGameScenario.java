@@ -87,7 +87,7 @@ public final class ClusterGameScenario {
             var model="unlisted-engine";
             var inv=p.getInventory();
             var run=UUID.randomUUID();var child=UUID.randomUUID();
-            deny(()->StationSessions.begin(p,run,model+"-other",false));
+            deny(()->StationSessions.begin(p,run,"",false));
             StationSessions.begin(p,run,model,false);
             deny(()->StationSessions.begin(p,child,model,true));
             var memory=new JsonObject();

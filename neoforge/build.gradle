@@ -114,6 +114,8 @@ tasks.register('coolingTestMod', Jar) {
     from sourceSets.test.output
 }
 tasks.named('runCoolingTest') { dependsOn 'coolingTestMod' }
+// Loader-managed GameTests run through runCoolingTest.
+tasks.named('test') { enabled = false }
 loom.runs.create('guideClient') {
     client()
     runDir 'build/guide-client'

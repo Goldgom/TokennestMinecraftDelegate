@@ -9,9 +9,7 @@
     "HotWaterExposureMixin",
     "ItemAccessMixin",
     "LivingEquipmentAccess",
-    "NearbyInteractionPlacementMixin",
-    "TrainingPlacementMixin",
-    "TrainingStatsMixin"
+    "NearbyInteractionPlacementMixin"
   ],
   "client": [
     "client.FakePlayerSkinMixin"
